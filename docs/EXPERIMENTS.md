@@ -119,7 +119,7 @@ Data:
 - **That includes all 8 Earth-like-orbit NEOs with A1 solutions** (2020 CD3, 2006 RH120, 2020 GE, 2021 GM1, 2026 QQ8,
   2020 WY, 2021 VH2, 2012 LA). Their implied densities are 0.9–7.6 g cm⁻³, the range expected for small rubble or monoliths,
   and none is a rocket-stage-like outlier.
-- Two flagged objects are not in the dark-comet lists or other sources we checked:
+- Two flagged objects are not in the published dark-comet lists. *Update 2026-12-19:* both had already been posted to Skydex by others (2010 LU108 by V. Mathur on 2026-12-10; 2016 TA56 in R. Pinho's census on 2026-12-13), so ours are independent recoveries:
   - **883607 (2016 TA56):** A2 = −3.19 ± 0.36 × 10⁻¹² au d⁻² (8.9σ), 57× the envelope. H = 18.1, a = 2.69 au, e = 0.78,
     i = 32°, Tisserand T_J = 2.69 (a comet-like orbit). The arc starts with 2007 precovery data.
   - **2010 LU108:** A2 = +5.56 ± 0.57 × 10⁻¹³ (9.7σ), 18× the envelope. D = 0.83 km with NEOWISE albedo **0.026** (very
@@ -167,6 +167,46 @@ Data:
     catalogue.
 - The broad excess at D = 0.02–0.05 is consistent with known structure: genetic pairs, resonances, and residual ω/Ω
   selection.
+
+### C5. Backward integration of the NEO-pair candidates (`src/exp_c5_pair_convergence.py`)
+
+**Method.**
+- Each body's barycentric state at JD 2461000.5 comes from JPL Horizons.
+- 50 clones per body are drawn from the SBDB covariance, with their deviations mapped to that epoch by two-body motion.
+- All clones are integrated back 20 kyr with the Sun, Venus, the Earth–Moon barycentre, Mars, Jupiter and Saturn
+  (leapfrog, dt = 1 d).
+- Test: the fraction of clone pairs that pass within 1e5 km of each other more than 50 yr ago.
+- Secular-angle convergence (ΔΩ and Δϖ < 0.2°) is recorded too.
+- Controls:
+  - positive: the published young pair 2012 QG8 – 2024 GE1;
+  - published: 2005 TF – 2024 WS19;
+  - chance: two pairs from our own list at D = 0.011–0.012.
+
+**Results** (`results/exp_c5_pair_convergence.json`, `results/exp_c5_table.csv`).
+
+| Pair | role | clone pairs < 1e5 km | median epoch | angles converge |
+|---|---|---|---|---|
+| 2011 GC – 2021 GC6 | candidate | 37% | ~1.1 kyr ago (5–95%: 0.11–6.4 kyr) | 43% |
+| 2020 VU4 – 2025 TR11 | candidate | 6% | ~7 kyr | 14% |
+| 2012 QG8 – 2024 GE1 | positive control | 55% | ~0.3 kyr | 98% |
+| 2005 TF – 2024 WS19 | published | 10% | ~13 kyr | 16% |
+| 2010 RB130 – 2014 SS1 | chance | 4% | – | 55% |
+| 2007 RS12 – 2019 LG5 | chance | 2% | – | 0% |
+
+- **Secular-angle convergence does not discriminate:** one chance pair converges in 55% of clones. The claim rests only
+  on the close-approach test.
+- **2011 GC – 2021 GC6 behaves like the positive control. It is a young-pair candidate.**
+  - Both orbits are single-opposition (arcs 81 d and 54 d; condition code 6).
+  - The two are separate bodies: they sit 13° apart in mean anomaly, more than 30σ for either orbit.
+- 2020 VU4 – 2025 TR11 is not distinguished from chance.
+- The test has low completeness for older pairs: the published 2005 TF – 2024 WS19 passes only 10%.
+- Limitations:
+  - no clone reaches a break-up-like encounter (< 1e4 km at < 1 m/s), and the positive control does so in only 2%;
+  - dt = 1 d, no Yarkovsky drift, softened close Earth approaches.
+- Skydex draft: `skydex/findings/neo-pair-candidate-2011gc-2021gc6.md`.
+- Literature check:
+  - not in Liu et al. 2026 (ApJ 1007, 50), Shober 2026 (ApJ 1000, 254), arXiv:2601.03990 or Skydex;
+  - Liu et al.'s Table 4 was read only in summary.
 
 **Verdict for C.**
 - The validation behaved as designed: comet fragments, known young pairs, known dark comets and later-active asteroids all
@@ -285,13 +325,13 @@ contamination its critics found (Ren et al. 2024: background dust-obscured galax
   - 4658434366622448384 lies in front of the LMC: background contamination is likely.
   - All have modest W3 excesses that a warm debris disc, an unresolved background source or an unrecognised young-star
     status would explain.
-- W4: 5963381431304985344.
-- SIMBAD was unavailable during the run (CDS "page unavailable", CfA mirror timing out), so the SIMBAD and recent-literature
-  check is **partial**. The first 10 of 40 objects were looked up on the CfA mirror:
-  - V* TW Hya (TT*) and HD 191089 (debris disc) are recovered;
-  - six are catalogued stars (UCAC4 669-086820, 1RXS J002012.0-341630, HD 303983, TYC 4048-1096-1, BD+41 3859 and L 147-87) with no object type that explains the excess;
-  - two returned no match, which may be mirror timeouts rather than true absences.
-  VizieR checks (VSX, NVSS, FIRST, Patel+14, SDSS galaxies) cover the full lists.
+- W4: 5963381431304985344 = **HD 154810** (F5/6V, SIMBAD). No debris-disc paper found in a web search, and it is not on Skydex.
+- SIMBAD (CfA mirror, slow; finished 2026-12-19, `results/exp_a_candidates_simbad.csv`, `results/exp_f_lowvel_simbad.csv`):
+  - 31 of 39 mid-IR candidates are identified. TW Hya (TT*) and HD 191089 are recovered; one is an emission-line star
+    (TYC 700-548-1, Em*); the rest are catalogued high-proper-motion or field stars with no type that explains the excess.
+  - 8 returned no match. Some may be mirror timeouts rather than true absences.
+  - 8 of the 9 low-velocity under-luminous stars (F) are identified, all as plain high-proper-motion stars (one is SCR J2043-6501, Pe*).
+  - VizieR checks (VSX, NVSS, FIRST, Patel+14, SDSS galaxies) cover the full lists.
 
 **Verdict.** **Null for any waste-heat-like population.**
 - The W3 excess count is consistent with known natural dust (young stars, debris discs) plus measured noise, chance

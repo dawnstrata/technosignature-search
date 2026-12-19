@@ -27,7 +27,7 @@ written with Claude (Anthropic).
 | | Experiment | Control / null | Validation | Result |
 |---|---|---|---|---|
 | **B** | Exoplanet period ratios: too exact? integer-coded? equally spaced? (1371 adjacent pairs) | Cross-system shuffle; ratio resampling | Known resonant chains recovered; injected exact ratios recovered at 97–100% for σ_rel < 10⁻⁴ | **Null.** The mild excess at Δ < 3×10⁻⁴ is entirely published resonant systems. No pair is exact below 10⁻⁵. No coded chains. |
-| **C1** | Asteroids with non-gravitational accelerations a rock can't explain (642 SBDB solutions) | Natural radiation-pressure NEOs (false-alarm control) | 11/13 known "dark comets" recovered; 0/5 false alarms; 2/2 later-active asteroids flagged | **Null** for non-natural. Two new dark-comet candidates (2016 TA56, 2010 LU108). |
+| **C1** | Asteroids with non-gravitational accelerations a rock can't explain (642 SBDB solutions) | Natural radiation-pressure NEOs (false-alarm control) | 11/13 known "dark comets" recovered; 0/5 false alarms; 2/2 later-active asteroids flagged | **Null** for non-natural. Two dark-comet candidates (2016 TA56, 2010 LU108), both already on Skydex: independent recoveries. |
 | **C3** | NEO orbit clustering (D_SH), 18 667 NEOs | Node-randomised and node+perihelion-randomised catalogues | Three tightest pairs are the three published young pairs, recovered blind | **Null** for non-natural. Excess = known genetic pairs; three new pair candidates. |
 | **C4** | Earth co-orbitals / Trojans (the "lurker" niche), 280 NEOs integrated ±500 yr | n/a (classification) | Both known Earth Trojans (2010 TK7, 2020 XL5) recovered as L4 tadpoles; known QS/horseshoes recovered | **Null.** The only other tadpole (2005 QQ87, L5) is already published. |
 | **A** | Mid-IR (W3/W4) excess, 100 pc main sequence (33 779 / 6 710 stars) | Negative tail; chance alignment from AllWISE counts; Gaia-blend set | TW Hya and known debris discs top the list; injected +50% W3 excess recovered at 97% | **Null.** 34 W3 excesses vs ≈ 27 expected from noise plus chance; most are young stars or in the plane; no radio counterparts. |
@@ -42,16 +42,16 @@ Literature check (what was confirmed vs recalled): [`docs/LITERATURE.md`](docs/L
 
 All are natural-science targets; none is a technosignature candidate.
 
-1. **883607 (2016 TA56): dark-comet candidate (C1).**
+1. **883607 (2016 TA56): dark-comet candidate (C1).** Already on Skydex (`asteroid-area-to-mass-census-2026`, R. Pinho, 2026-12-13); our flag is independent.
    - Transverse non-gravitational A2 = −3.2 × 10⁻¹² au d⁻² (8.9σ), 57× a generous Yarkovsky envelope.
    - Comet-like orbit, T_J = 2.69.
    - Natural explanations: weak outgassing, or bad early (2007 precovery) astrometry.
    - Test: deep imaging near perihelion; re-reduce the early astrometry.
-2. **2010 LU108: dark-comet candidate (C1).**
+2. **2010 LU108: dark-comet candidate (C1).** Already on Skydex (`2010-lu108-dark-comet-candidate`, V. Mathur, 2026-12-10, with three refits); our flag is independent.
    - A2 = +5.6 × 10⁻¹³ (9.7σ), 18× the envelope.
    - NEOWISE albedo 0.026; the orbit class of the published "outer dark comets".
    - Test: activity search.
-3. **Gaia DR3 5963381431304985344: 22 µm excess (+82%) on a G = 8 F-type star at b = −3.4° (A).**
+3. **Gaia DR3 5963381431304985344 (HD 154810): 22 µm excess (+82%) on a G = 8 F-type star at b = −3.4° (A).**
    - Not in Patel et al. (2014).
    - Natural explanations: debris disc, Galactic cirrus.
    - Test: SIMBAD/literature, plus Spitzer/Herschel archives.
@@ -59,9 +59,14 @@ All are natural-science targets; none is a technosignature candidate.
    5221726409897058176, 4890500627972812928, 5249643662975896320, 3338435820999690880, 6697978996781266304,
    6447718467987494784, and 4658434366622448384 (in front of the LMC).
    - Natural explanations: warm debris, unrecognised youth, background sources.
-5. **New natural NEO-pair candidates (C3):** 2005 TF – 2024 WS19 (D_SH = 0.0042), 2011 GC – 2021 GC6 (0.0073),
-   2020 VU4 – 2025 TR11 (0.0074).
-   - Test: backward integration for a convergence age.
+5. **2011 GC – 2021 GC6: young near-Earth-asteroid pair candidate (C3, C5).**
+   - D_SH = 0.0073.
+   - Backward integration: 37% of clone pairs come within 1e5 km, about 1 kyr ago. That matches the positive control
+     (55%) and not chance pairs (2–4%).
+   - Both orbits are single-opposition; recovery astrometry is the next test.
+   - Two other pairs from the search:
+     - 2005 TF – 2024 WS19 turned out to be already published (Shober 2026);
+     - 2020 VU4 – 2025 TR11 is not distinguished from chance.
 6. **Kepler-1987 (B): the most regularly spaced known 4-planet system.**
    - Period ratios 1.555, 1.547, 1.549 (CV 0.005; p ≈ 0.014 after the look-elsewhere factor over systems, without a
      peas-in-a-pod null).
@@ -80,6 +85,7 @@ All are natural-science targets; none is a technosignature candidate.
     IR-excess claim needs both controls.
   - An Eddington guard is essential: test only stars whose *photosphere* is above the detection limit. Without it we got
     100+ spurious faint excesses and zero negative outliers.
+- **Already on Skydex:** the dark-comet candidates 2016 TA56 and 2010 LU108 were posted there first by others. Our C1 flags are independent recoveries, not discoveries.
 - **For non-gravitational screens**, published dark comets and later-active asteroids make a ready-made positive control.
   Small NEOs with radiation-pressure detections make a false-alarm control.
 - **For co-orbital searches**, a single-epoch longitude cut is useless, because discovery geometry crowds objects near
@@ -118,4 +124,4 @@ Data products are from the NASA Exoplanet Archive, JPL SBDB, ESA Gaia DR3, AllWI
   - 100 pc and bright-in-W3 stars only (A);
   - TESS-SPOC FFI light curves only, ≤ 3 sectors per star (D).
 - A null here constrains only what each test could see. Each experiment's section states its sensitivity.
-- SIMBAD checks are partial. The CDS service was down; the CfA mirror answers at about one object a minute. 10 of the 40 mid-IR candidates have been checked so far: TW Hya and HD 191089 are recovered, and the rest are catalogued stars with no special type. VizieR checks (VSX, NVSS, FIRST, Patel+14, SDSS) cover the full lists. `src/simbad_check.py` completes the rest.
+- The SIMBAD checks finished late (CfA mirror). 31 of 39 mid-IR candidates and 8 of 9 under-luminous stars are identified; the 8 non-matches may include timeouts.
