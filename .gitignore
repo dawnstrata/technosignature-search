@@ -4,3 +4,4 @@ data/cache/
 *.fits
 .DS_Store
 data/
+results/*.log
