@@ -19,10 +19,6 @@ discoverer: Craig R. Walton (@dawnstrata) with Claude Code (Anthropic)
 discovered_date: '2026-12-19'
 viewer: data-plot
 identifiers:
-- 2011 GC
-- 2021 GC6
-- 2016 TA56
-- 2010 LU108
 - Gaia DR3 5963381431304985344
 - HD 154810
 - Kepler-1987

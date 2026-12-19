@@ -196,7 +196,7 @@ def null_entry():
         claim_type="null-result", kind="technosignature search",
         uat=["Technosignatures", "Search for extraterrestrial intelligence", "Infrared excess", "Near-Earth objects"],
         moving=False, discoverer=DISC, discovered_date=DATE, viewer="data-plot",
-        identifiers=["2011 GC", "2021 GC6", "2016 TA56", "2010 LU108", "Gaia DR3 5963381431304985344", str(w4.simbad_id), "Kepler-1987"],
+        identifiers=["Gaia DR3 5963381431304985344", str(w4.simbad_id), "Kepler-1987"],  # pair and dark comets have their own entries
         summary_rows=[
             dict(label="A: WISE W3 excess, 100 pc", value=f"{W3['n_chi_gt5']} at chi > 5 vs {W3['n_chi_lt_m5']} at chi < -5",
                  dim=f"{W3['expected_chance_alignment']} expected from chance alignment; +50% excess recovered at {W3['injection_recovery_chi5']['0.5']:.0%}"),
