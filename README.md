@@ -64,6 +64,7 @@ All are natural-science targets; none is a technosignature candidate.
    - Backward integration: 37% of clone pairs come within 1e5 km, about 1 kyr ago. That matches the positive control
      (55%) and not chance pairs (2–4%).
    - Both orbits are single-opposition; recovery astrometry is the next test.
+   - On Skydex: https://skydex.org/neo-pair-candidate-2011gc-2021gc6 (PR macrogrants/skydex#2344, 2026-12-19).
    - Two other pairs from the search:
      - 2005 TF – 2024 WS19 turned out to be already published (Shober 2026);
      - 2020 VU4 – 2025 TR11 is not distinguished from chance.
@@ -85,6 +86,7 @@ All are natural-science targets; none is a technosignature candidate.
     IR-excess claim needs both controls.
   - An Eddington guard is essential: test only stars whose *photosphere* is above the detection limit. Without it we got
     100+ spurious faint excesses and zero negative outliers.
+- **Null results on Skydex:** https://skydex.org/technosignature-search-controlled-nulls (same PR). Entry drafts and their builder: `skydex/findings/`, `src/skydex_entries.py`.
 - **Already on Skydex:** the dark-comet candidates 2016 TA56 and 2010 LU108 were posted there first by others. Our C1 flags are independent recoveries, not discoveries.
 - **For non-gravitational screens**, published dark comets and later-active asteroids make a ready-made positive control.
   Small NEOs with radiation-pressure detections make a false-alarm control.
