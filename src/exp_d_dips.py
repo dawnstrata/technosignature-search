@@ -25,7 +25,7 @@ OUT = "results/exp_d"
 os.makedirs(OUT, exist_ok=True)
 LEDGER = f"{OUT}/ledger.jsonl"
 rng = np.random.default_rng(99)
-MAXSEC = 6
+MAXSEC = 3
 
 
 def build_sample():
@@ -44,29 +44,58 @@ def build_sample():
             if sid not in used:
                 used.add(sid); ctl.append(pool.iloc[j]); break
     ctl = pd.DataFrame(ctl); ctl["group"] = "CTL"
-    s = pd.concat([etz, ctl])[["source_id", "ra", "dec", "ecl_lat", "phot_g_mean_mag", "bp_rp", "parallax", "group"]]
+    s = pd.concat([etz, ctl])[["source_id", "ra", "dec", "pmra", "pmdec", "ecl_lat", "phot_g_mean_mag", "bp_rp",
+                               "parallax", "group"]]
     s.to_csv(fn, index=False)
     return s
 
 
 def tic_lookup(sample):
+    """TIC v8.2 (VizieR IV/39/tic82, CfA mirror): nearest TIC within 3 arcsec of the Gaia position propagated to J2000."""
     fn = f"{OUT}/tic.csv"
     if os.path.exists(fn):
         return pd.read_csv(fn)
-    from astroquery.mast import Catalogs
+    from astroquery.vizier import Vizier
+    from astropy.coordinates import SkyCoord
+    import astropy.units as u
+    v = Vizier(columns=["TIC", "RAJ2000", "DEJ2000", "Tmag", "_r"], row_limit=-1, vizier_server="vizier.cfa.harvard.edu",
+               timeout=120)
+    dt = -16.0
+    ra0 = sample.ra + sample.pmra.fillna(0) / 3.6e6 * dt / np.cos(np.radians(sample.dec))
+    de0 = sample.dec + sample.pmdec.fillna(0) / 3.6e6 * dt
     rows = []
-    ids = [str(x) for x in sample.source_id]
-    for k in range(0, len(ids), 50):
+    for k in range(0, len(sample), 100):
+        c = SkyCoord(ra0.values[k:k + 100] * u.deg, de0.values[k:k + 100] * u.deg)
         for t in range(4):
             try:
-                t_ = Catalogs.query_criteria(catalog="Tic", GAIA=ids[k:k + 50])
-                rows.append(t_[["ID", "GAIA", "Tmag"]].to_pandas()); break
+                res = v.query_region(c, radius=3 * u.arcsec, catalog="IV/39/tic82")
+                break
             except Exception as e:  # noqa
-                time.sleep(10 * 2 ** t)
-        print("tic", k, flush=True)
-    t = pd.concat(rows); t["GAIA"] = t.GAIA.astype("int64")
+                print("vizier tic error", e, flush=True); time.sleep(10 * 2 ** t); res = None
+        if res and len(res):
+            t_ = res[0].to_pandas()
+            t_ = t_.sort_values("_r").drop_duplicates("_q")
+            for _, r in t_.iterrows():
+                rows.append(dict(GAIA=int(sample.source_id.values[k + int(r._q) - 1]), ID=int(r.TIC), Tmag=r.Tmag))
+        print("tic", k, len(rows), flush=True)
+    t = pd.DataFrame(rows)
     t.to_csv(fn, index=False)
     return t
+
+
+def sectors_for(sample):
+    from tess_stars2px import tess_stars2px_function_entry as t2p
+    out = t2p(np.arange(len(sample)), sample.ra.values, sample.dec.values)
+    d = {}
+    for i, sec in zip(out[0], out[3]):
+        d.setdefault(int(sample.tic.values[i]), set()).add(int(sec))
+    return {k: sorted(v) for k, v in d.items()}
+
+
+def hlsp_uri(tic, sec):
+    t = f"{tic:016d}"
+    return (f"https://archive.stsci.edu/hlsps/tess-spoc/s{sec:04d}/target/{t[0:4]}/{t[4:8]}/{t[8:12]}/{t[12:16]}/"
+            f"hlsp_tess-spoc_tess_phot_{t}-s{sec:04d}_tess_v1_lc.fits")
 
 
 def lc_products(tic):
@@ -94,10 +123,12 @@ def lc_products(tic):
 
 
 def fetch_lc(uri):
-    url = "https://mast.stsci.edu/api/v0.1/Download/file?uri=" + uri
+    url = uri if uri.startswith("http") else "https://mast.stsci.edu/api/v0.1/Download/file?uri=" + uri
     for t in range(4):
         try:
             r = requests.get(url, timeout=120)
+            if r.status_code == 404:
+                return None
             if r.status_code == 200:
                 with fits.open(io.BytesIO(r.content)) as h:
                     d = h[1].data; hdr = h[0].header
@@ -165,8 +196,46 @@ def inject(tb, r, sig):
     return r - depth * prof, dict(t0=t0, depth=depth, dur=dur, snr_true=depth / sig if sig else np.nan)
 
 
+def batch_products(tics):
+    """one MAST query per 40 TICs -> {tic: [uris]} (2-min SPOC first, then TESS-SPOC FFI HLSP)"""
+    fn = f"{OUT}/products.json"
+    cache = json.load(open(fn)) if os.path.exists(fn) else {}
+    from astroquery.mast import Observations
+    todo = [t for t in tics if str(t) not in cache]
+    for k in range(0, len(todo), 40):
+        grp = [str(t) for t in todo[k:k + 40]]
+        for att in range(4):
+            try:
+                obs = Observations.query_criteria(target_name=grp, dataproduct_type="timeseries",
+                                                  obs_collection=["TESS", "HLSP"])
+                obs = obs[[p in ("SPOC", "TESS-SPOC") for p in obs["provenance_name"]]]
+                prods = Observations.get_product_list(obs) if len(obs) else []
+                res = {g: [] for g in grp}
+                for p in prods:
+                    f = p["productFilename"]
+                    if not f.endswith("_lc.fits"):
+                        continue
+                    tic = str(int(f.split("-")[1].split("_")[-1])) if "hlsp" in f else str(int(f.split("-")[2]))
+                    if tic in res:
+                        res[tic].append(p["dataURI"])
+                for g in res:
+                    res[g] = sorted(set(res[g]), key=lambda u: ("HLSP" in u, u))
+                cache.update(res); break
+            except Exception as e:  # noqa
+                print("mast batch error", e, flush=True); time.sleep(15 * 2 ** att)
+        json.dump(cache, open(fn, "w"))
+        print("products", k + len(grp), "/", len(todo), flush=True)
+    return cache
+
+
+PRODUCTS = {}
+SECTORS = {}
+MAXSECTOR = 99   # tess-point also lists planned sectors; unreleased ones just return 404
+
+
 def process_star(row):
-    prods = lc_products(int(row.tic))
+    secs = SECTORS.get(int(row.tic), [])
+    prods = [hlsp_uri(int(row.tic), sc) for sc in sorted(secs, reverse=True) if sc <= MAXSECTOR]
     rec = dict(source_id=int(row.source_id), tic=int(row.tic), group=row.group, n_lc=0, events=[], inj=[], sigmas=[])
     if prods is None:
         rec["error"] = "mast"; return rec
@@ -174,14 +243,12 @@ def process_star(row):
     for uri in prods:
         if len(seen) >= MAXSEC:
             break
-        sec_guess = uri.split("-s00")[1][:2] if "-s00" in uri else uri
-        if ("HLSP" in uri) and any(sec_guess == str(s_).zfill(2)[-2:] for s_ in seen):
-            continue
+
         x = fetch_lc(uri)
         if x is None or len(x[1]) < 500:
             continue
         sector, t, f = x
-        key = (sector, "ffi" if "HLSP" in uri else "2min")
+        key = (sector, "ffi")
         if sector in seen:      # keep one product per sector (2-min preferred: sorted list puts HLSP first, so allow
             continue            # override below)
         seen.add(sector)
@@ -212,10 +279,11 @@ def main(limit=None):
     todo = s[~s.source_id.isin(done)]
     # interleave groups so a partial run is balanced
     todo = todo.assign(k=todo.groupby("group").cumcount()).sort_values(["k", "group"])
+    if limit:
+        todo = todo[todo.k < limit // 2]
+    SECTORS.update(sectors_for(todo))
     print(f"sample {len(s)}, done {len(done)}, todo {len(todo)}", flush=True)
     for n, (_, row) in enumerate(todo.iterrows()):
-        if limit and n >= limit:
-            break
         t0 = time.time()
         rec = process_star(row)
         with open(LEDGER, "a") as fh:

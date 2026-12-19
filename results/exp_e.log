@@ -1,0 +1,167 @@
+{
+ "n_etz": 1229,
+ "n_total": 272849,
+ "etz": {
+  "frac_ruwe_gt1.4": 0.21318144833197722,
+  "frac_multipeak": 0.0821806346623271,
+  "frac_nss": 0.03742880390561432,
+  "frac_gaia_variable": 0.07973962571196094,
+  "frac_w3_chi_gt3": 0.0,
+  "median_w3_chi": -0.40985416913594164,
+  "frac_wise_var": 0.0024410089503661514,
+  "frac_planet_host": 0.0032546786004882017,
+  "median_bp_rp": 2.6256466,
+  "median_dMG": -0.023061858483838904,
+  "median_dist": 78.00270900153689,
+  "median_vtan": 31.491697208886446
+ },
+ "tests": {
+  "frac_ruwe_gt1.4": {
+   "etz": 0.21318144833197722,
+   "par_mean": 0.19722193505728677,
+   "par_std": 0.009503604480613803,
+   "z_par": 1.6793116030076705,
+   "rank_among_16_par": 15,
+   "gc_median": 0.21383169703874597,
+   "p_gc_two_sided": 0.976,
+   "gc_rank_frac": 0.488
+  },
+  "frac_multipeak": {
+   "etz": 0.0821806346623271,
+   "par_mean": 0.10010869610882114,
+   "par_std": 0.0067983361750667635,
+   "z_par": -2.637124876561136,
+   "rank_among_16_par": 0,
+   "gc_median": 0.10775164473387458,
+   "p_gc_two_sided": 0.08,
+   "gc_rank_frac": 0.04
+  },
+  "frac_nss": {
+   "etz": 0.03742880390561432,
+   "par_mean": 0.027110098346529242,
+   "par_std": 0.005963130891699257,
+   "z_par": 1.7304174177106915,
+   "rank_among_16_par": 16,
+   "gc_median": 0.03657555204078002,
+   "p_gc_two_sided": 0.864,
+   "gc_rank_frac": 0.568
+  },
+  "frac_gaia_variable": {
+   "etz": 0.07973962571196094,
+   "par_mean": 0.07588743510332233,
+   "par_std": 0.008643948401157078,
+   "z_par": 0.44565173574184724,
+   "rank_among_16_par": 12,
+   "gc_median": 0.08532010108298961,
+   "p_gc_two_sided": 0.652,
+   "gc_rank_frac": 0.326
+  },
+  "frac_w3_chi_gt3": {
+   "etz": 0.0,
+   "par_mean": 0.000713229078613694,
+   "par_std": 0.0019504399298012473,
+   "z_par": -0.3656760035087946,
+   "rank_among_16_par": 0,
+   "gc_median": 0.0,
+   "p_gc_two_sided": 1.0,
+   "gc_rank_frac": 0.0
+  },
+  "median_w3_chi": {
+   "etz": -0.40985416913594164,
+   "par_mean": -0.3365565939895523,
+   "par_std": 0.05190514383082196,
+   "z_par": -1.4121447266439184,
+   "rank_among_16_par": 2,
+   "gc_median": -0.12975299098479384,
+   "p_gc_two_sided": 0.02,
+   "gc_rank_frac": 0.01
+  },
+  "frac_wise_var": {
+   "etz": 0.0024410089503661514,
+   "par_mean": 0.003369927102435098,
+   "par_std": 0.001592168323334246,
+   "z_par": -0.5834296151073078,
+   "rank_among_16_par": 6,
+   "gc_median": 0.005816394022118108,
+   "p_gc_two_sided": 0.168,
+   "gc_rank_frac": 0.084
+  },
+  "frac_planet_host": {
+   "etz": 0.0032546786004882017,
+   "par_mean": 0.003541394283100239,
+   "par_std": 0.0018355795887642844,
+   "z_par": -0.1561989926054117,
+   "rank_among_16_par": 9,
+   "gc_median": 0.003193617354919892,
+   "p_gc_two_sided": 0.92,
+   "gc_rank_frac": 0.54
+  },
+  "median_bp_rp": {
+   "etz": 2.6256466,
+   "par_mean": 2.5718740875,
+   "par_std": 0.02502291193025246,
+   "z_par": 2.148931053663251,
+   "rank_among_16_par": 15,
+   "gc_median": 2.57436225,
+   "p_gc_two_sided": 0.052,
+   "gc_rank_frac": 0.974
+  },
+  "median_dMG": {
+   "etz": -0.023061858483838904,
+   "par_mean": -0.025052065786610067,
+   "par_std": 0.012078176046834475,
+   "z_par": 0.1647771397811981,
+   "rank_among_16_par": 11,
+   "gc_median": -0.0207889413606277,
+   "p_gc_two_sided": 0.864,
+   "gc_rank_frac": 0.432
+  },
+  "median_dist": {
+   "etz": 78.00270900153689,
+   "par_mean": 78.8101715523647,
+   "par_std": 0.7477626646694929,
+   "z_par": -1.0798380140906094,
+   "rank_among_16_par": 2,
+   "gc_median": 78.99590760762209,
+   "p_gc_two_sided": 0.24,
+   "gc_rank_frac": 0.12
+  },
+  "median_vtan": {
+   "etz": 31.491697208886446,
+   "par_mean": 30.652710047934672,
+   "par_std": 0.7369495984374571,
+   "z_par": 1.1384593501789886,
+   "rank_among_16_par": 14,
+   "gc_median": 29.735099334010535,
+   "p_gc_two_sided": 0.528,
+   "gc_rank_frac": 0.736
+  }
+ },
+ "power": {
+  "frac_ruwe_gt1.4": {
+   "par_mean_frac": 0.19722193505728677,
+   "factor_for_80pct_power_at_z3": 1.2
+  },
+  "frac_nss": {
+   "par_mean_frac": 0.027110098346529242,
+   "factor_for_80pct_power_at_z3": 2.0
+  },
+  "frac_gaia_variable": {
+   "par_mean_frac": 0.07588743510332233,
+   "factor_for_80pct_power_at_z3": 1.5
+  },
+  "frac_multipeak": {
+   "par_mean_frac": 0.10010869610882114,
+   "factor_for_80pct_power_at_z3": 1.3
+  },
+  "frac_planet_host": {
+   "par_mean_frac": 0.003541394283100239,
+   "factor_for_80pct_power_at_z3": 5.0
+  },
+  "frac_wise_var": {
+   "par_mean_frac": 0.003369927102435098,
+   "factor_for_80pct_power_at_z3": 5.0
+  }
+ },
+ "n_tests": 24
+}

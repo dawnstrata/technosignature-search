@@ -213,3 +213,91 @@ Files:
   simple model.
 - **No unreported long-lived co-orbital was found.** Every co-orbital class membership we derive matches the published
   natural population. Natural origins (temporary capture from the NEO flux, lunar ejecta) are the accepted explanation.
+
+---
+
+## Experiment A: mid-IR (waste-heat-like) excess on main-sequence stars within 100 pc (2026-12-19, done: **null**)
+
+**Question.** Do nearby main-sequence stars show WISE 12 µm (W3) or 22 µm (W4) excess beyond what natural dust, chance
+alignment and noise explain? This is the Project Hephaistos approach (Suazo et al. 2024), but with explicit controls for the
+contamination its critics found (Ren et al. 2024: background dust-obscured galaxies in the WISE beam).
+
+**Data.**
+- Gaia DR3 × AllWISE (Gaia best-neighbour table) for every Gaia source with parallax > 10 mas. 272 849 rows were streamed
+  from ESA in 384 source_id chunks (`src/fetch_gaia_wise.py`, async fallback for the dense plane), keeping 15 MB.
+- AllWISE background number counts in 15 random fields (12 at |b| > 20°, 3 in the plane), 0.5° radius, from IRSA
+  (`src/wise_counts.py`).
+
+**Selection.**
+- parallax_over_error > 10;
+- Gaia–AllWISE separation < 1″;
+- ext_flag = 0;
+- W1 quality A, cc_flags clean in W1 and the tested band, W1 > 5;
+- main-sequence band −1.2 < ΔM_G < +1.0, 0.3 < BP−RP < 4.5;
+- "clean" means RUWE < 1.4, ipd_frac_multi_peak ≤ 2 and one AllWISE neighbour (146 702 stars). A separate "blend" set
+  fails these cuts (33 890 stars).
+- **Eddington guard:** only stars whose predicted photospheric W3 < 9.5 (W4 < 7.0) are tested, so detection cannot select
+  upward noise. A first run without this guard produced 0 negative outliers and 100+ spurious faint "excesses". That is
+  recorded here as a lesson.
+
+**Statistic.**
+- χ = (observed W1−W3 − running-median photospheric locus vs BP−RP) / (photometric ⊕ intrinsic scatter). Candidates
+  have χ > 5.
+- All W3 candidates were re-checked in W2−W3 to rule out W1 saturation: all confirmed (robust z = 5–76).
+
+**Controls.**
+1. *Symmetric tail:* the count of χ < −5 gives the non-astrophysical outlier rate.
+2. *Chance alignment:* for every tested star, we take the W3/W4 magnitude a background source would need to push χ to 5,
+   multiply its AllWISE surface density by the beam area (r = 3.25″ in W3, 6″ in W4), and sum over stars. This gives the
+   expected number of contamination "excesses".
+3. *Gaia-blend set:* the excess rate for stars failing the astrometric-cleanliness cuts.
+
+**Validation.**
+- Injected excesses in W3 are recovered (χ > 5) at 0% for +10% flux, 32% for +20%, 97% for +50% and 99% for +100%.
+- W4 is much less sensitive: 12% at +50%, 61% at +100%.
+- The two most significant excesses are **TW Hya** (the classical T Tauri star with a protoplanetary disc; W3 ×8, W4 ×107)
+  and **HD 191089 = HIP 99273** (a known debris disc).
+- 4 of the 6 W4 candidates are in the Patel et al. (2014) WISE debris-disc list: HIP 99273, 36948, 95938 and 103048.
+- Patel et al. W4-excess stars inside our tested set: 1 of 13 recovered at χ > 5 and 5 of 13 at χ > 3. That is expected:
+  their excesses are 0.17–0.41 mag, at or below our W4 sensitivity.
+
+**Results.**
+
+| | tested (clean) | χ > 5 | χ < −5 (noise control) | expected chance alignment | blend-set rate |
+|---|---|---|---|---|---|
+| W3 | 33 779 | **34** | 8 | 18.8 | 0.05% (vs 0.10% clean) |
+| W4 | 6 710 | **6** | 12 | 1.0 | 0.03% (vs 0.09% clean) |
+
+- **W3.** The noise tail plus chance alignment predicts ≈ 27; 34 are observed. Of the 34:
+  - 20 lie at |b| < 5°, where mid-IR cirrus/PAH emission and crowding contaminate W3;
+  - 9 are catalogued young or rotational variables in VSX: TW Hya, ROT/BY Dra stars, a T Tauri star. Youth naturally comes
+    with warm dust;
+  - 9 are at |b| ≥ 5° with no variable-star identification (listed below). Their W3 excesses are 20–36%, with no W4 detection.
+- **No W3 candidate has an NVSS or FIRST radio counterpart** (15″/5″). The Ren et al. Hot-DOG signature is absent. One star
+  (Gaia DR3 1799991798431932800) has two SDSS galaxies within 6″, so a background galaxy is its likely explanation.
+- **W4.** 5 of 6 candidates are known debris-disc or T Tauri stars. One, Gaia DR3 5963381431304985344 (G = 8.0, F-type,
+  b = −3.4°, +82% at 22 µm), is not in Patel et al. Its natural explanations are a debris disc (most likely) or Galactic-plane
+  cirrus.
+
+**Mid-IR follow-up list (natural explanations first).**
+- At |b| ≥ 5° with no VSX identification: Gaia DR3 1757504263952843776, 4658434366622448384, 5221726409897058176,
+  4890500627972812928, 5249643662975896320, 3338435820999690880, 6697978996781266304, 6447718467987494784.
+  - 4658434366622448384 lies in front of the LMC: background contamination is likely.
+  - All have modest W3 excesses that a warm debris disc, an unresolved background source or an unrecognised young-star
+    status would explain.
+- W4: 5963381431304985344.
+- SIMBAD was unavailable during the run (CDS "page unavailable", CfA mirror timing out), so the SIMBAD and recent-literature
+  check is **pending**. VizieR checks were done instead (VSX, NVSS, FIRST, Patel+14, SDSS galaxies).
+
+**Verdict.** **Null for any waste-heat-like population.**
+- The W3 excess count is consistent with known natural dust (young stars, debris discs) plus measured noise, chance
+  alignment and plane contamination.
+- No star shows a large mid-IR excess without a natural identification.
+- Sensitivity limits:
+  - W3 excesses smaller than about 20–50% of the photosphere are invisible;
+  - W4 is weak below about 100%;
+  - only within 100 pc, and only stars bright enough in W3 (about 23% of the clean main sequence).
+- A Hephaistos-like faint M-dwarf search needs deeper (unWISE) photometry and is out of scope here.
+
+Files: `results/exp_a_summary.json`, `results/exp_a_candidates.csv`, `results/exp_a_candidates_vizier.csv`,
+`results/exp_a_chi_W3.csv.gz`, `results/exp_a_chi_W4.csv.gz`, `results/wise_counts.json`.

@@ -96,24 +96,17 @@ for k in props:
     res["tests"][k] = dict(etz=real[k], par_mean=float(a_par.mean()), par_std=float(a_par.std(ddof=1)),
                            z_par=float(zpar), rank_among_16_par=rank_par, gc_median=float(np.median(a_gc)), p_gc_two_sided=float(p_gc),
                            gc_rank_frac=float((a_gc < real[k]).mean()))
-# power: binary properties, inject enhancement into ETZ
+# power: binary properties. Simulate an ETZ sample of the same size drawn with p = (parallel-strip mean) x factor and
+# find the smallest factor detected at z > 3 (vs the parallel-strip mean/std) in >= 80% of trials.
 power = {}
-for k, col in (("frac_ruwe_gt1.4", lambda s: s.ruwe > 1.4), ("frac_nss", lambda s: s.non_single_star > 0),
-               ("frac_gaia_variable", lambda s: s.phot_variable_flag == "VARIABLE")):
-    base_flag = col(df[etz]).values
-    p0 = base_flag.mean()
-    a_par = np.array([p[k] for p in par])
-    thr = 3.0  # |z| ~ 3 => p ~ 0.003 ~ 0.05/22
+for k in ("frac_ruwe_gt1.4", "frac_nss", "frac_gaia_variable", "frac_multipeak", "frac_planet_host", "frac_wise_var"):
+    a_par = np.array([p[k] for p in par]); p0 = a_par.mean(); sd = a_par.std(ddof=1)
     found = None
     for fac in (1.1, 1.2, 1.3, 1.5, 2.0, 3.0, 5.0, 10.0):
-        hits = 0
-        for _ in range(200):
-            extra = rng.random(len(base_flag)) < max(p0 * (fac - 1), 0) / max(1 - p0, 1e-9)
-            f = np.mean(base_flag | extra)
-            hits += (f - a_par.mean()) / a_par.std(ddof=1) > thr
-        if hits / 200 >= 0.8:
+        f = rng.binomial(n_etz, min(p0 * fac, 1), 2000) / n_etz
+        if ((f - p0) / sd > 3).mean() >= 0.8:
             found = fac; break
-    power[k] = {"base_frac": float(p0), "factor_for_80pct_power_at_z3": found}
+    power[k] = {"par_mean_frac": float(p0), "factor_for_80pct_power_at_z3": found}
 res["power"] = power
 res["n_tests"] = ntest
 json.dump(res, open("results/exp_e_summary.json", "w"), indent=1)
