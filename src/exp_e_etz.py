@@ -31,6 +31,10 @@ if EXT:
     ext = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/gaia_wise_plx5to10_ecl5/chunk*.csv.gz"))],
                     ignore_index=True)
     df = pd.concat([df[np.abs(df.ecl_lat) < 5], ext], ignore_index=True)
+    for c in ["parallax", "phot_g_mean_mag", "bp_rp", "ruwe", "ecl_lat", "ecl_lon", "pmra", "pmdec", "ra", "dec",
+              "ipd_frac_multi_peak", "non_single_star"]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df = df[df.parallax.notna() & df.ecl_lat.notna()]
 df["MG"] = df.phot_g_mean_mag + 5 * np.log10(df.parallax / 100)
 b = np.arange(-0.2, 5.0, 0.1)
 ok = df.bp_rp.notna() & (df.ruwe < 1.4)

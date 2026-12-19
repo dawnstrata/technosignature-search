@@ -415,3 +415,67 @@ stars just outside the zone? (The test is motivated by Boyajian-like dips and th
 
 Files: `results/exp_d_summary.json`, `results/exp_d_events.csv`, `results/exp_d_aperiodic_stars.csv`,
 `results/exp_d/ledger.jsonl` (per-star records including injections).
+
+---
+
+## Experiment E: are Earth-Transit-Zone stars different? (2026-12-19, done: **null**)
+
+**Question.** Stars in the ETZ could see Earth transit the Sun (Heller & Pudritz 2016; Kaltenegger & Faherty 2021). The ETZ is
+a strip 0.528° wide around the ecliptic. Do its stars differ from other stars in any measured property? A brief literature
+search found no formal ETZ-vs-control comparison.
+
+**Samples** (`src/exp_e_etz.py`).
+- **100 pc:** all 272 849 Gaia DR3 × AllWISE sources with parallax > 10 mas; 1229 in the ETZ.
+- **200 pc extension:** adds every source with 5 < parallax ≤ 10 mas within |β| < 5°, streamed separately in 384 async jobs;
+  9091 ETZ stars in total.
+- No astrometric quality cuts are applied, so noise statistics are not censored.
+
+**Properties (12).**
+- Fraction with RUWE > 1.4.
+- Fraction with ipd_frac_multi_peak > 2.
+- Fraction with a Gaia non-single-star solution.
+- Fraction Gaia-variable.
+- Fraction with W3 χ > 3, and the median W3 χ (from Experiment A; 100 pc only).
+- Fraction WISE-variable.
+- Fraction known planet hosts (NASA archive, 5″).
+- Medians of BP−RP, height above the main sequence, distance and tangential velocity.
+
+**Nulls.**
+- *Parallel strips (primary):* 16 strips of the same width at 0.53° < |β| < 4.8°. They share Gaia's ecliptic-latitude-dependent
+  scanning law and the same Galactic-plane crossings, which makes them the fair control for instrument-driven metrics.
+- *500 random great-circle strips* (100 pc only): fair for sky-isotropic properties, but not for Gaia-quality metrics.
+- Look-elsewhere: 12 properties × 2 nulls = 24 tests, so the Bonferroni threshold is |z| ≈ 3.1.
+
+**Power** (simulated ETZ samples of the real size, 80% detection at z > 3 against the parallel strips).
+
+| ETZ enhancement detectable | 100 pc | 200 pc |
+|---|---|---|
+| RUWE > 1.4 fraction (~19%) | ×1.2 | ×1.2 |
+| multi-peak fraction (~10%) | ×1.3 | ×1.2 |
+| Gaia-variable fraction (~7%) | ×1.5 | ×1.5 |
+| non-single-star fraction (~2–3%) | ×2.0 | ×1.3 |
+| WISE-variable (~0.4%) | ×5 | ×2 |
+| planet hosts (~0.1–0.4%) | ×5 | ×3 |
+
+**Results.**
+- **100 pc:**
+  - The largest deviations against the parallel strips are:
+    - multi-peak fraction lower in the ETZ (z = −2.64; 0.082 vs 0.100 ± 0.007);
+    - median BP−RP redder (z = +2.15);
+    - NSS fraction higher (z = +1.73);
+    - RUWE > 1.4 fraction higher (z = +1.68).
+  - Against random great circles, the smallest p is 0.02 (median W3 χ). All of these are below the trials threshold.
+- **200 pc** (7× more ETZ stars):
+  - Every property is within |z| < 1.5 of the parallel strips: RUWE +0.57, multi-peak −0.73, NSS +1.27, variable −0.49,
+    WISE-var −1.48, planet host −0.86, BP−RP −0.99, ΔM_G +1.11, distance +0.38, v_tan +0.21.
+  - **The 100 pc multi-peak deviation disappears**, as a chance fluctuation should.
+
+**Verdict.**
+- **Null.** ETZ stars are statistically indistinguishable from neighbouring ecliptic strips in astrometric noise,
+  multiplicity flags, variability, mid-IR colour, planet-host rate, colour, luminosity, distance and kinematics.
+- The test is sensitive to enhancements of ×1.2–1.5 in common properties and ×2–3 in rare ones.
+- Limitation: a property shared by only a handful of ETZ stars cannot be tested this way. That is what Experiment D (light
+  curves) and the candidate lists of A and F are for.
+
+Files: `results/exp_e_summary.json`, `results/exp_e_ext_summary.json`, `results/exp_e_etz_stars.csv` (the 1229 ETZ stars
+within 100 pc).
