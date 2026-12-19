@@ -1,0 +1,30 @@
+{
+ "n_selected": 55853,
+ "frac_underlum_vtan<50": {
+  "n": 41408,
+  "n_under": 18,
+  "frac": 0.0004346986089644513,
+  "n_over": 207
+ },
+ "frac_underlum_50-85": {
+  "n": 11106,
+  "n_under": 23,
+  "frac": 0.0020709526382135784,
+  "n_over": 53
+ },
+ "frac_underlum_85-150": {
+  "n": 3013,
+  "n_under": 35,
+  "frac": 0.011616329239960173,
+  "n_over": 8
+ },
+ "frac_underlum_vtan>150": {
+  "n": 326,
+  "n_under": 97,
+  "frac": 0.29754601226993865,
+  "n_over": 2
+ },
+ "n_candidates_vtan<85": 41,
+ "n_candidates_robust_plx": 34,
+ "n_candidates_with_w3_excess": 0
+}

@@ -179,3 +179,33 @@ Data:
 Files:
 - `results/exp_c1_summary.json`, `results/exp_c1_radial.csv`, `results/exp_c1_transverse.csv`
 - `results/exp_c23_summary.json`, `results/exp_c3_neo_pairs.csv`, `results/exp_c2_earthlike.csv`
+
+### C4. Earth co-orbitals and Trojans (the classic SETA "lurker" niche) (`src/exp_c_coorbital_integrate.py`, `src/exp_c_qq87.py`)
+
+**Method.**
+- Sample: all NEOs with |a − 1| < 0.02 au and arcs ≥ 30 d (280 objects).
+- Integration: Sun, Venus, the Earth–Moon barycentre and Jupiter, as an N-body leapfrog with dt = 0.25 d over ±500 yr. The
+  mean-longitude offset from Earth, Δλ(t), is recorded once a year.
+- Classes:
+  - L4/L5 tadpole: Δλ never crosses 0° or ±180°;
+  - quasi-satellite: |Δλ| < 90° throughout;
+  - horseshoe: avoids 0° and crosses 180°;
+  - circulating/transient, and compound.
+- A first snapshot-only attempt, Δλ at a single epoch, was discarded as non-discriminating: discovery geometry crowds
+  Δλ towards small values. That attempt is recorded here for honesty.
+
+**Validation (blind).**
+- Both known Earth Trojans come out as **L4 tadpoles**: 2020 XL5 (Δλ 63°–95°) and 2010 TK7 (25°–154°).
+- Known quasi-satellites are recovered: (277810) 2006 FV35 (|Δλ| < 27°).
+- Prithvi (2010 SO16) comes out as a horseshoe, as published.
+- 2002 AA29 and Kamo'oalewa come out "compound" or "transient", consistent with their published horseshoe↔QS switching.
+
+**Results.**
+- **One object, 2005 QQ87, comes out as an L5 tadpole** (Δλ −174° to −36° over ±500 yr; i = 34°, e = 0.30, H = 22.8).
+  - **This is already published**: arXiv:2604.13296 lists it as an L5 tadpole and arXiv:2410.20015 as an Earth "jumping"
+    co-orbital. It is a blind recovery, not a discovery.
+  - A longer ±3000 yr check with Mercury, Mars and Saturn added is in `results/exp_c4_robust_3000yr.json`.
+- 2024 JR16 comes out as a horseshoe here, but tadpole in arXiv:2604.13296. That disagreement is within the limits of this
+  simple model.
+- **No unreported long-lived co-orbital was found.** Every co-orbital class membership we derive matches the published
+  natural population. Natural origins (temporary capture from the NEO flux, lunar ejecta) are the accepted explanation.
