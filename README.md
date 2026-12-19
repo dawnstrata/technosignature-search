@@ -32,8 +32,8 @@ written with Claude (Anthropic).
 | **C4** | Earth co-orbitals / Trojans (the "lurker" niche), 280 NEOs integrated ±500 yr | n/a (classification) | Both known Earth Trojans (2010 TK7, 2020 XL5) recovered as L4 tadpoles; known QS/horseshoes recovered | **Null.** The only other tadpole (2005 QQ87, L5) is already published. |
 | **A** | Mid-IR (W3/W4) excess, 100 pc main sequence (33 779 / 6 710 stars) | Negative tail; chance alignment from AllWISE counts; Gaia-blend set | TW Hya and known debris discs top the list; injected +50% W3 excess recovered at 97% | **Null.** 34 W3 excesses vs ≈ 27 expected from noise plus chance; most are young stars or in the plane; no radio counterparts. |
 | **F** | Under-luminous ("dimmed") main-sequence stars, 157 964 stars | Kinematics; RV; GALEX UV; mid-IR | Subdwarf fraction rises to 26% at v_tan > 150 km/s | **Null.** Shortlist is kinematically and UV-consistent with metal-poor subdwarfs; none has IR excess. |
-| **E** | Earth Transit Zone stars vs 16 parallel strips and 500 random great circles, 12 properties | Parallel strips (same Gaia scanning regime); random great circles | Power: an ETZ excess of ×1.2 (RUWE), ×1.5 (variability) or ×2 (NSS) would be detected | *see below* |
-| **D** | Aperiodic dimming events in TESS light curves of ETZ stars vs matched control strip | Matched control strip; cross-star systematics veto | Injected Boyajian-like dips | *see below* |
+| **E** | Earth Transit Zone stars (1229 within 100 pc; 9091 within 200 pc) vs 16 parallel strips and 500 random great circles, 12 properties | Parallel strips (same Gaia scanning regime); random great circles | Power: an ETZ excess of ×1.2 (RUWE, multi-peak), ×1.5 (variability) or ×1.3–2 (NSS) would be detected | **Null.** At 200 pc all \|z\| < 1.5; the one 100 pc 2.6σ deviation vanishes with more stars. |
+| **D** | Aperiodic dimming events in 1246 TESS-SPOC light curves: ETZ stars vs matched control strip | Matched control strip; cross-star systematics, edge and periodicity vetoes | Injected Boyajian-like dips recovered at 85–91% for S/N > 7 | **Null.** 0.019 aperiodic events per light curve in the ETZ vs 0.026 in the control; no Boyajian-like events. |
 
 Details of every experiment (method, control, numbers, verdict): [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md).
 Literature check (what was confirmed vs recalled): [`docs/LITERATURE.md`](docs/LITERATURE.md).
@@ -42,7 +42,36 @@ Literature check (what was confirmed vs recalled): [`docs/LITERATURE.md`](docs/L
 
 All are natural-science targets; none is a technosignature candidate.
 
-<!--FOLLOWUP-->
+1. **883607 (2016 TA56): dark-comet candidate (C1).**
+   - Transverse non-gravitational A2 = −3.2 × 10⁻¹² au d⁻² (8.9σ), 57× a generous Yarkovsky envelope.
+   - Comet-like orbit, T_J = 2.69.
+   - Natural explanations: weak outgassing, or bad early (2007 precovery) astrometry.
+   - Test: deep imaging near perihelion; re-reduce the early astrometry.
+2. **2010 LU108: dark-comet candidate (C1).**
+   - A2 = +5.6 × 10⁻¹³ (9.7σ), 18× the envelope.
+   - NEOWISE albedo 0.026; the orbit class of the published "outer dark comets".
+   - Test: activity search.
+3. **Gaia DR3 5963381431304985344: 22 µm excess (+82%) on a G = 8 F-type star at b = −3.4° (A).**
+   - Not in Patel et al. (2014).
+   - Natural explanations: debris disc, Galactic cirrus.
+   - Test: SIMBAD/literature, plus Spitzer/Herschel archives.
+4. **Eight high-latitude W3-excess stars (A),** 20–36% excess, no radio counterparts: Gaia DR3 1757504263952843776,
+   5221726409897058176, 4890500627972812928, 5249643662975896320, 3338435820999690880, 6697978996781266304,
+   6447718467987494784, and 4658434366622448384 (in front of the LMC).
+   - Natural explanations: warm debris, unrecognised youth, background sources.
+5. **New natural NEO-pair candidates (C3):** 2005 TF – 2024 WS19 (D_SH = 0.0042), 2011 GC – 2021 GC6 (0.0073),
+   2020 VU4 – 2025 TR11 (0.0074).
+   - Test: backward integration for a convergence age.
+6. **Kepler-1987 (B): the most regularly spaced known 4-planet system.**
+   - Period ratios 1.555, 1.547, 1.549 (CV 0.005; p ≈ 0.014 after the look-elsewhere factor over systems, without a
+     peas-in-a-pod null).
+   - Not resonant.
+   - Test: TTV and stability analysis.
+7. **Nine low-velocity, under-luminous K/M dwarfs (F)** (list in `docs/EXPERIMENTS.md`).
+   - Natural explanation: metal-poor thin-disc stars.
+   - Test: spectroscopic [Fe/H].
+8. **Short single dips in TESS (D)** (`results/exp_d_aperiodic_stars.csv`).
+   - Natural explanations: single eclipses or transits, systematics.
 
 ## Using this if you are searching too
 

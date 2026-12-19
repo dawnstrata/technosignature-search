@@ -5,14 +5,14 @@ import pandas as pd, requests
 URLS = ["https://simbad.cfa.harvard.edu/simbad/sim-tap/sync", "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"]
 def tap(q):
     for u in URLS:
-        for t in range(3):
+        for t in range(2):
             try:
                 r = requests.post(u, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}, timeout=60)
                 if r.status_code == 200:
                     return pd.read_csv(io.StringIO(r.text))
             except Exception:
                 pass
-            time.sleep(3 * 2 ** t)
+            time.sleep(2)
     return None
 def lookup(sid, ra, dec):
     q = (f"SELECT b.main_id, b.otype, b.sp_type, b.ra, b.dec FROM ident i JOIN basic b ON i.oidref=b.oid "
@@ -28,13 +28,14 @@ def lookup(sid, ra, dec):
             return dict(simbad_id=None, otype=None, sp_type=None, how="none")
         r = t.iloc[0]; how = "cone5"
     # bibliography count
-    b = tap(f"SELECT COUNT(*) AS n FROM has_ref h JOIN ident i ON h.oidref=i.oidref WHERE i.id='{r.main_id}'")
-    nref = int(b.iloc[0, 0]) if b is not None and len(b) else None
+    nref = None  # bibliography count dropped: too slow on the CfA mirror
     return dict(simbad_id=r.main_id, otype=r.otype, sp_type=r.get("sp_type"), how=how, n_refs=nref)
 if __name__ == "__main__":
     fn = sys.argv[1]; col = sys.argv[2] if len(sys.argv) > 2 else "source_id"
     df = pd.read_csv(fn).drop_duplicates(col)
-    rows = [dict(lookup(r[col], r.ra, r.dec), **{col: r[col]}) for _, r in df.iterrows()]
+    rows = []
+    for _, r in df.iterrows():
+        rows.append(dict(lookup(r[col], r.ra, r.dec), **{col: r[col]})); print(rows[-1], flush=True)
     out = df.merge(pd.DataFrame(rows), on=col)
     out.to_csv(fn.replace(".csv", "_simbad.csv"), index=False)
     print(out[[col, "simbad_id", "otype", "sp_type", "how", "n_refs"]].to_string())
