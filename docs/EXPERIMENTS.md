@@ -82,3 +82,100 @@ produces. Limitations:
 - Archive periods for some RV systems are fitted with resonance assumptions.
 
 Files: `results/exp_b_summary.json`, `results/exp_b_pairs.csv`, `results/exp_b_tightest.csv`, `results/exp_b_mincv.json`.
+
+---
+
+## Experiment C: solar-system small bodies (2026-12-19, done: **null; two new dark-comet candidates, natural**)
+
+Data:
+- JPL SBDB query API: all 43 664 NEOs with osculating elements (`data/sbdb_neo.json`, 12 MB).
+- All 642 asteroid-class objects with fitted non-gravitational parameters (`data/sbdb_ast_nongrav.json`).
+
+### C1. Non-gravitational accelerations that a rock cannot explain (`src/exp_c_nongrav.py`)
+
+**Method.**
+- **Radial A1** is turned into the area-to-mass ratio solar radiation pressure would need, and then into an implied bulk density
+  for the object's size (D from H with albedo 0.05–0.5, or the measured diameter). Reflectivity factor 1+p = 2 is the most
+  generous choice. A flag means implied density < 0.1 g cm⁻³ at > 3σ, or a negative (sunward) A1. This is how the
+  Surveyor-2 Centaur stage (2020 SO) was recognised as human-made.
+- **Transverse A2** is compared with a generous Yarkovsky envelope, |A2| ≲ 2.5 × 10⁻¹⁴ au d⁻² (1 km / D), using the smallest D
+  allowed. A flag means more than 10× the envelope at > 3σ.
+- **Out-of-plane A3** is flagged at > 3σ.
+
+**Controls and validation.**
+- *False-alarm control:* 5 small NEOs with published, natural radiation-pressure detections (2009 BD, 2012 LA, 2011 MD,
+  2012 TC4, 2015 TC25). **0/5 flagged.** Their implied densities are 1.8–3.3 g cm⁻³.
+- *Completeness:* published "dark comets" (Seligman et al. 2023; 2024, arXiv:2412.07603) that are in SBDB with
+  non-grav solutions. **11/13 recovered.** The misses are 1998 KY26 and 2001 ME1; 2001 ME1 sits at 8.9× the envelope, just
+  under the cut.
+  - Caveat: JPL fits A1/A3 mainly when an object needs them, so the A1/A3 recovery is partly circular. The A2 test is the
+    cleaner one, recovering 2003 RM, 2005 UY6, 1998 FR11 and 2012 UR158.
+- *Objects later seen active:* 457175 (2008 GO98), the quasi-Hilda comet 362P, and 1998 SH2, where a faint tail was seen in
+  2025 after non-gravitational perturbations had been noticed (NASA/JPL). **Both flagged.** So the screen finds comets.
+
+**Results.**
+- 11 asteroids have A1 at > 3σ and 593 have A2 at > 3σ.
+- **No object has a radiation-pressure area-to-mass ratio that needs a non-rocky body.**
+- **That includes all 8 Earth-like-orbit NEOs with A1 solutions** (2020 CD3, 2006 RH120, 2020 GE, 2021 GM1, 2026 QQ8,
+  2020 WY, 2021 VH2, 2012 LA). Their implied densities are 0.9–7.6 g cm⁻³, the range expected for small rubble or monoliths,
+  and none is a rocket-stage-like outlier.
+- Two flagged objects are not in the dark-comet lists or other sources we checked:
+  - **883607 (2016 TA56):** A2 = −3.19 ± 0.36 × 10⁻¹² au d⁻² (8.9σ), 57× the envelope. H = 18.1, a = 2.69 au, e = 0.78,
+    i = 32°, Tisserand T_J = 2.69 (a comet-like orbit). The arc starts with 2007 precovery data.
+  - **2010 LU108:** A2 = +5.56 ± 0.57 × 10⁻¹³ (9.7σ), 18× the envelope. D = 0.83 km with NEOWISE albedo **0.026** (very
+    dark), a = 2.23, e = 0.82, T_J = 3.07. This is the orbit class of the "outer dark comets" 2012 UR158 and 2005 UY6.
+  - Natural explanations: weak cometary outgassing ("dark comet", the most likely), bad precovery astrometry, or a
+    Yarkovsky envelope too tight for low-density bodies.
+  - Follow-up: deep imaging for activity near perihelion; astrometric re-reduction of early data.
+
+### C2. Earth-like orbits (`src/exp_c_pairs.py`)
+
+- Inventory: 135 NEOs with |a − 1| < 0.05 au, e < 0.1 and i < 5° (`results/exp_c2_earthlike.csv`).
+- Where an area-to-mass ratio can be tested, the result is in C1: all natural-looking.
+- No further statistic: there is no clean null for "how many Earth-like NEOs should exist" without a full debiased population
+  model. This is an inventory, not a test.
+
+### C3. NEO orbit clustering vs orientation-randomised control (`src/exp_c_pairs.py`)
+
+**Method.**
+- Sample: asteroid-class NEOs with arcs ≥ 30 d (18 667).
+- Statistic: Southworth–Hawkins D_SH for all pairs close in (q, e, i).
+- Controls (20 realisations each):
+  - node Ω randomised (primary);
+  - Ω and ω both randomised. This over-states any excess, because discovery near 1 au couples ω to (q, e).
+- Injected synthetic pairs: recovered at D < 0.02 for 99.5% of true D = 0.002, 96% at 0.005, 75% at 0.01.
+
+**Results.**
+
+| D_SH < | 0.005 | 0.01 | 0.02 | 0.03 | 0.05 |
+|---|---|---|---|---|---|
+| real pairs | 4 | 6 | 53 | 260 | 2467 |
+| control (Ω random), mean / max | 0.1 / 1 | 0.85 / 4 | 22.7 / 28 | 157.6 / 180 | 1872 / 1954 |
+
+- **There is a clear excess at small D.**
+  - **The three tightest asteroid pairs are all published young natural pairs, recovered blind:**
+    - 2012 QG8 – 2024 GE1 (D = 3.2 × 10⁻⁴; a candidate YORP-fission pair, ApJ 2026, per a CAS news report);
+    - 2019 PR2 – 2019 QR6 (D = 3.5 × 10⁻⁴; Fatka et al. 2022);
+    - 2017 SN16 – 2018 RY7 (D = 2.2 × 10⁻³; Moskovitz et al. 2019).
+  - The 2026 study's 2022 MY3 – 2022 OP8 pair is present at D = 2 × 10⁻⁴ but falls just below our 30-day arc cut.
+  - Before the cut, the list is led by 73P/Schwassmann–Wachmann 3 fragments and 1-day-arc duplicates.
+- **Next tightest, not found in a brief search:**
+  - 2005 TF – 2024 WS19 (D = 0.0042);
+  - 2011 GC – 2021 GC6 (0.0073);
+  - 2020 VU4 – 2025 TR11 (0.0074).
+  - These are natural pair candidates (rotational fission or binary dissociation). They may already be in the 2026 ApJ
+    catalogue.
+- The broad excess at D = 0.02–0.05 is consistent with known structure: genetic pairs, resonances, and residual ω/Ω
+  selection.
+
+**Verdict for C.**
+- The validation behaved as designed: comet fragments, known young pairs, known dark comets and later-active asteroids all
+  came out on top.
+- No small body showed a non-gravitational signature or orbital association that natural processes don't already
+  explain.
+- **Null for anything beyond natural.** Two dark-comet candidates and three NEO-pair candidates are listed for
+  natural-science follow-up.
+
+Files:
+- `results/exp_c1_summary.json`, `results/exp_c1_radial.csv`, `results/exp_c1_transverse.csv`
+- `results/exp_c23_summary.json`, `results/exp_c3_neo_pairs.csv`, `results/exp_c2_earthlike.csv`

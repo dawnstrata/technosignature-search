@@ -1,0 +1,441 @@
+{
+ "completeness": {
+  "dark_in_db": 13,
+  "dark_flagged": 11,
+  "srp_natural_flagged": 0,
+  "later_active_flagged": 2
+ },
+ "normal_A3_flagged": [
+  {
+   "full_name": "       (2005 VL1)",
+   "A3": -2.41448873986245e-11,
+   "A3_snr": 6.1172757533885225
+  },
+  {
+   "full_name": "       (2006 RH120)",
+   "A3": -1.181462801710624e-11,
+   "A3_snr": 3.4434940300513674
+  },
+  {
+   "full_name": "       (2010 RF12)",
+   "A3": -1.507549026996071e-11,
+   "A3_snr": 10.654056727887427
+  },
+  {
+   "full_name": "       (2013 BA74)",
+   "A3": 1.916800638650594e-11,
+   "A3_snr": 3.614559001792559
+  },
+  {
+   "full_name": "       (2013 XY20)",
+   "A3": -9.663467635746764e-11,
+   "A3_snr": 10.733608392476691
+  },
+  {
+   "full_name": "       (2016 GW221)",
+   "A3": 3.470103124427388e-11,
+   "A3_snr": 5.231574136028024
+  },
+  {
+   "full_name": "       (2016 NJ33)",
+   "A3": 8.484934726920783e-11,
+   "A3_snr": 5.234382928390366
+  }
+ ],
+ "unexplained_flags": [
+  "883607 (2016 TA56)",
+  "       (2010 LU108)"
+ ],
+ "n_with_A1": 22,
+ "n_A1_gt3sig": 11,
+ "n_flag_radial": 2,
+ "n_with_A2": 636,
+ "n_A2_gt3sig": 593,
+ "n_flag_transverse": 8,
+ "validation": {
+  "2003 RM": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 110.18674279391674,
+   "A2_over_env": 29.30100851428616,
+   "flag_transverse": true,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "1998 KY26": {
+   "in_db": true,
+   "A1_snr": 0.9452793933981538,
+   "rho_imp_max": 1.6977006794333331,
+   "flag_radial": false,
+   "A2_snr": 4.513736657412257,
+   "A2_over_env": 0.09664090732985936,
+   "flag_transverse": false,
+   "A3_snr": 1.5043119625769723,
+   "group": "dark_comet",
+   "flagged_any": false
+  },
+  "2005 VL1": {
+   "in_db": true,
+   "A1_snr": -1.093499947084338,
+   "rho_imp_max": -0.026986394968645706,
+   "flag_radial": false,
+   "A2_snr": 1.4826446102439919,
+   "A2_over_env": 0.3208150219367366,
+   "flag_transverse": false,
+   "A3_snr": 6.1172757533885225,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2016 NJ33": {
+   "in_db": true,
+   "A1_snr": 3.236134718047524,
+   "rho_imp_max": 0.0489272184447717,
+   "flag_radial": true,
+   "A2_snr": 2.873808936206185,
+   "A2_over_env": 0.32311996222978234,
+   "flag_transverse": false,
+   "A3_snr": 5.234382928390366,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2010 VL65": {
+   "in_db": false,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": null,
+   "A2_over_env": null,
+   "flag_transverse": null,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": false
+  },
+  "2006 RH120": {
+   "in_db": true,
+   "A1_snr": 17.82223708019367,
+   "rho_imp_max": 2.024731814077235,
+   "flag_radial": false,
+   "A2_snr": 6.689487894649836,
+   "A2_over_env": 4.369229625106118,
+   "flag_transverse": false,
+   "A3_snr": 3.4434940300513674,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2010 RF12": {
+   "in_db": true,
+   "A1_snr": 0.5857795967878652,
+   "rho_imp_max": 5.144483156760591,
+   "flag_radial": false,
+   "A2_snr": 0.998394048116238,
+   "A2_over_env": 0.03301876975037595,
+   "flag_transverse": false,
+   "A3_snr": 10.654056727887427,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2001 ME1": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 12.219123247577222,
+   "A2_over_env": 8.868216275299746,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": false
+  },
+  "2005 UY6": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 11.553511297673934,
+   "A2_over_env": 48.028542625613504,
+   "flag_transverse": true,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "1998 FR11": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 4.481955044158674,
+   "A2_over_env": 10.211048327178,
+   "flag_transverse": true,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2012 UR158": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 118.8514902521545,
+   "A2_over_env": 181.21239178149898,
+   "flag_transverse": true,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2016 GW221": {
+   "in_db": true,
+   "A1_snr": 0.531100821174071,
+   "rho_imp_max": 0.8489991692290011,
+   "flag_radial": false,
+   "A2_snr": 9.648832335288951,
+   "A2_over_env": 0.1435731770570371,
+   "flag_transverse": false,
+   "A3_snr": 5.231574136028024,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2013 XY20": {
+   "in_db": true,
+   "A1_snr": -2.5675042992437076,
+   "rho_imp_max": -0.10805387299454437,
+   "flag_radial": false,
+   "A2_snr": 2.170406754514023,
+   "A2_over_env": 0.38071632296397023,
+   "flag_transverse": false,
+   "A3_snr": 10.733608392476691,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2013 BA74": {
+   "in_db": true,
+   "A1_snr": 0.13362380638369167,
+   "rho_imp_max": 0.17740862373873845,
+   "flag_radial": false,
+   "A2_snr": 0.797568391113176,
+   "A2_over_env": 0.22797074855599214,
+   "flag_transverse": false,
+   "A3_snr": 3.614559001792559,
+   "group": "dark_comet",
+   "flagged_any": true
+  },
+  "2014 XK6": {
+   "in_db": false,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": null,
+   "A2_over_env": null,
+   "flag_transverse": null,
+   "A3_snr": null,
+   "group": "dark_comet",
+   "flagged_any": false
+  },
+  "2009 BD": {
+   "in_db": true,
+   "A1_snr": 6.587608116511697,
+   "rho_imp_max": 2.7014252466629602,
+   "flag_radial": false,
+   "A2_snr": 13.696410504251254,
+   "A2_over_env": 0.20674365609505352,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "srp_natural",
+   "flagged_any": false
+  },
+  "2012 LA": {
+   "in_db": true,
+   "A1_snr": 5.659961828527827,
+   "rho_imp_max": 1.791636907303072,
+   "flag_radial": false,
+   "A2_snr": 0.24099199716996583,
+   "A2_over_env": 0.4309315568720086,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "srp_natural",
+   "flagged_any": false
+  },
+  "2011 MD": {
+   "in_db": true,
+   "A1_snr": 2.9944858423339857,
+   "rho_imp_max": 1.9284090596618295,
+   "flag_radial": false,
+   "A2_snr": 0.1657768224455871,
+   "A2_over_env": 0.11968335401835878,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "srp_natural",
+   "flagged_any": false
+  },
+  "2012 TC4": {
+   "in_db": true,
+   "A1_snr": 2.9955221545385955,
+   "rho_imp_max": 3.3423651278124593,
+   "flag_radial": false,
+   "A2_snr": 4.057437440791159,
+   "A2_over_env": 0.09083672196813493,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "srp_natural",
+   "flagged_any": false
+  },
+  "2015 TC25": {
+   "in_db": true,
+   "A1_snr": 7.494044905462914,
+   "rho_imp_max": 1.6758590357281147,
+   "flag_radial": false,
+   "A2_snr": 1.901097542306716,
+   "A2_over_env": 0.537292560487369,
+   "flag_transverse": false,
+   "A3_snr": null,
+   "group": "srp_natural",
+   "flagged_any": false
+  },
+  "2008 GO98": {
+   "in_db": true,
+   "A1_snr": 11.544300964579595,
+   "rho_imp_max": 1.2778148490206825e-05,
+   "flag_radial": true,
+   "A2_snr": 11.162339907494792,
+   "A2_over_env": 226523.82094841803,
+   "flag_transverse": true,
+   "A3_snr": 1.825234015828232,
+   "group": "later_active",
+   "flagged_any": true
+  },
+  "1998 SH2": {
+   "in_db": true,
+   "A1_snr": null,
+   "rho_imp_max": null,
+   "flag_radial": null,
+   "A2_snr": 14.205499632960745,
+   "A2_over_env": 10.663784464470973,
+   "flag_transverse": true,
+   "A3_snr": null,
+   "group": "later_active",
+   "flagged_any": true
+  }
+ },
+ "flagged_radial": [
+  {
+   "full_name": "457175 (2008 GO98)",
+   "class": "OMB",
+   "H": 12.91,
+   "D_lo": 4.920848322348447,
+   "D_hi": 15.561088718839542,
+   "A1": 1.085626062709065e-08,
+   "A1_snr": 11.544300964579595,
+   "Am_mid": 0.03670033200278159,
+   "rho_imp_max": 1.2778148490206825e-05,
+   "data_arc": 8774,
+   "n_obs_used": 1742,
+   "flag_radial": true
+  },
+  {
+   "full_name": "       (2016 NJ33)",
+   "class": "AMO",
+   "H": 25.53,
+   "D_lo": 0.014724480417075992,
+   "D_hi": 0.04656289548050619,
+   "A1": 9.47540245444315e-10,
+   "A1_snr": 3.236134718047524,
+   "Am_mid": 0.003203224645051914,
+   "rho_imp_max": 0.0489272184447717,
+   "data_arc": 2261,
+   "n_obs_used": 90,
+   "flag_radial": true
+  }
+ ],
+ "flagged_transverse": [
+  {
+   "full_name": "457175 (2008 GO98)",
+   "class": "OMB",
+   "H": 12.91,
+   "D_lo": 4.920848322348447,
+   "A2": -1.150837244462713e-09,
+   "A2_snr": 11.162339907494792,
+   "A2_over_env": 226523.82094841803,
+   "A2D_robust_z": 27.8518543062929,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "       (2012 UR158)",
+   "class": "APO",
+   "H": 20.67,
+   "D_lo": 0.629,
+   "A2": -7.202400309280564e-12,
+   "A2_snr": 118.8514902521545,
+   "A2_over_env": 181.21239178149898,
+   "A2D_robust_z": 13.175966114892052,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "883607 (2016 TA56)",
+   "class": "APO",
+   "H": 18.13,
+   "D_lo": 0.44467219967574434,
+   "A2": -3.185843703887927e-12,
+   "A2_snr": 8.891553736779032,
+   "A2_over_env": 56.66624510523861,
+   "A2D_robust_z": 10.783490583714658,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "452639 (2005 UY6)",
+   "class": "APO",
+   "H": 18.14,
+   "D_lo": 2.249,
+   "A2": -5.338877570655125e-13,
+   "A2_snr": 11.553511297673934,
+   "A2_over_env": 48.028542625613504,
+   "A2D_robust_z": 10.443122078764631,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "523599 (2003 RM)",
+   "class": "AMO",
+   "H": 19.63,
+   "D_lo": 0.22286402962644045,
+   "A2": 3.286870537542536e-12,
+   "A2_snr": 110.18674279391674,
+   "A2_over_env": 29.30100851428616,
+   "A2D_robust_z": 9.426083647070739,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "       (2010 LU108)",
+   "class": "APO",
+   "H": 19.95,
+   "D_lo": 0.825,
+   "A2": 5.555843992566918e-13,
+   "A2_snr": 9.713013973019088,
+   "A2_over_env": 18.33428517547083,
+   "A2D_robust_z": 8.461164361938138,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "875163 (1998 SH2)",
+   "class": "APO",
+   "H": 20.88,
+   "D_lo": 0.383,
+   "A2": -6.960694820150765e-13,
+   "A2_snr": 14.205499632960745,
+   "A2_over_env": 10.663784464470973,
+   "A2D_robust_z": 7.345862024977543,
+   "flag_transverse": true
+  },
+  {
+   "full_name": "152667 (1998 FR11)",
+   "class": "APO",
+   "H": 16.41,
+   "D_lo": 0.9818383215259686,
+   "A2": 2.599982121116447e-13,
+   "A2_snr": 4.481955044158674,
+   "A2_over_env": 10.211048327178,
+   "A2D_robust_z": 7.256577099897275,
+   "flag_transverse": true
+  }
+ ]
+}
