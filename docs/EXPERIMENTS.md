@@ -287,7 +287,11 @@ contamination its critics found (Ren et al. 2024: background dust-obscured galax
     status would explain.
 - W4: 5963381431304985344.
 - SIMBAD was unavailable during the run (CDS "page unavailable", CfA mirror timing out), so the SIMBAD and recent-literature
-  check is **pending**. VizieR checks were done instead (VSX, NVSS, FIRST, Patel+14, SDSS galaxies).
+  check is **partial**. The first 10 of 40 objects were looked up on the CfA mirror:
+  - V* TW Hya (TT*) and HD 191089 (debris disc) are recovered;
+  - six are catalogued stars (UCAC4 669-086820, 1RXS J002012.0-341630, HD 303983, TYC 4048-1096-1, BD+41 3859 and L 147-87) with no object type that explains the excess;
+  - two returned no match, which may be mirror timeouts rather than true absences.
+  VizieR checks (VSX, NVSS, FIRST, Patel+14, SDSS galaxies) cover the full lists.
 
 **Verdict.** **Null for any waste-heat-like population.**
 - The W3 excess count is consistent with known natural dust (young stars, debris discs) plus measured noise, chance
