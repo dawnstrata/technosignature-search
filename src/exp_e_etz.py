@@ -23,7 +23,14 @@ import numpy as np, pandas as pd
 
 rng = np.random.default_rng(5)
 HW = 0.264
+import sys
+EXT = len(sys.argv) > 1 and sys.argv[1] == "ext"
 df = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/gaia_wise_plx10/chunk*.csv.gz"))], ignore_index=True)
+if EXT:
+    # 200 pc extension: plx > 10 (all) + 5 < plx <= 10 within |beta| < 5 deg; only the parallel-strip null applies
+    ext = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/gaia_wise_plx5to10_ecl5/chunk*.csv.gz"))],
+                    ignore_index=True)
+    df = pd.concat([df[np.abs(df.ecl_lat) < 5], ext], ignore_index=True)
 df["MG"] = df.phot_g_mean_mag + 5 * np.log10(df.parallax / 100)
 b = np.arange(-0.2, 5.0, 0.1)
 ok = df.bp_rp.notna() & (df.ruwe < 1.4)
@@ -82,14 +89,14 @@ for k in range(1, 9):
         sel = np.abs(df.ecl_lat - c0) < HW
         par.append(stats(sel)[0])
 gc = []
-for _ in range(500):
+for _ in range(0 if EXT else 500):
     v = rng.normal(size=3); v /= np.linalg.norm(v)
     sel = np.abs(np.degrees(np.arcsin(xyz @ v))) < HW
     gc.append(stats(sel)[0])
 res = {"n_etz": n_etz, "n_total": int(len(df)), "etz": real, "tests": {}}
 ntest = len(props) * 2
 for k in props:
-    a_par = np.array([p[k] for p in par]); a_gc = np.array([g[k] for g in gc])
+    a_par = np.array([p[k] for p in par]); a_gc = np.array([g[k] for g in gc]) if gc else np.array([np.nan])
     zpar = (real[k] - a_par.mean()) / a_par.std(ddof=1)
     p_gc = min(1.0, 2 * min((a_gc >= real[k]).mean(), (a_gc <= real[k]).mean()))
     rank_par = int((a_par < real[k]).sum())  # 0..16 among the 16 parallel strips
@@ -109,7 +116,7 @@ for k in ("frac_ruwe_gt1.4", "frac_nss", "frac_gaia_variable", "frac_multipeak",
     power[k] = {"par_mean_frac": float(p0), "factor_for_80pct_power_at_z3": found}
 res["power"] = power
 res["n_tests"] = ntest
-json.dump(res, open("results/exp_e_summary.json", "w"), indent=1)
+json.dump(res, open("results/exp_e_ext_summary.json" if EXT else "results/exp_e_summary.json", "w"), indent=1)
 print(json.dumps(res, indent=1))
-df[etz][["source_id", "ra", "dec", "ecl_lat", "parallax", "phot_g_mean_mag", "bp_rp", "ruwe", "w3x", "host"]].to_csv(
+(df[etz] if not EXT else df[etz].iloc[:0])[["source_id", "ra", "dec", "ecl_lat", "parallax", "phot_g_mean_mag", "bp_rp", "ruwe", "w3x", "host"]].to_csv(
     "results/exp_e_etz_stars.csv", index=False)

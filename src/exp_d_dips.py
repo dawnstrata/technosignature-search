@@ -268,7 +268,7 @@ def process_star(row):
     return rec
 
 
-def main(limit=None):
+def main(limit=None, worker=0, nworkers=1):
     s = build_sample()
     tic = tic_lookup(s)
     s = s.merge(tic.drop_duplicates("GAIA"), left_on="source_id", right_on="GAIA", how="inner").rename(columns={"ID": "tic"})
@@ -283,6 +283,7 @@ def main(limit=None):
         todo = todo[todo.k < limit // 2]
     SECTORS.update(sectors_for(todo))
     print(f"sample {len(s)}, done {len(done)}, todo {len(todo)}", flush=True)
+    todo = todo.iloc[worker::nworkers]
     for n, (_, row) in enumerate(todo.iterrows()):
         t0 = time.time()
         rec = process_star(row)
@@ -292,4 +293,5 @@ def main(limit=None):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else None,
+         int(sys.argv[2]) if len(sys.argv) > 2 else 0, int(sys.argv[3]) if len(sys.argv) > 3 else 1)

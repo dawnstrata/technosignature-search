@@ -2,7 +2,7 @@
 Usage: python src/simbad_check.py results/<file>.csv [source_id column] -> writes <file>_simbad.csv"""
 import sys, time, io
 import pandas as pd, requests
-URLS = ["https://simbad.cds.unistra.fr/simbad/sim-tap/sync", "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"]
+URLS = ["https://simbad.cfa.harvard.edu/simbad/sim-tap/sync", "https://simbad.cds.unistra.fr/simbad/sim-tap/sync"]
 def tap(q):
     for u in URLS:
         for t in range(3):

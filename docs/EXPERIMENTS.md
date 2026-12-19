@@ -348,3 +348,70 @@ natural population clearly.
 
 Files: `results/exp_f_summary.json`, `results/exp_f_underluminous.csv`, `results/exp_f_shortlist*.csv`,
 `results/exp_f_followup.csv/json`.
+
+---
+
+## Experiment D: aperiodic dimming events in TESS light curves, Earth Transit Zone vs control (2026-12-19, done: **null**)
+
+**Question.** Do stars that can see Earth transit show more aperiodic, non-transit-like dimming events in TESS than matched
+stars just outside the zone? (The test is motivated by Boyajian-like dips and the ETZ "observer" argument.)
+
+**Sample.**
+- From the 100 pc Gaia × AllWISE stream with G < 15.
+- ETZ: |β| < 0.264°.
+- Control: one star per ETZ star, matched in G and BP−RP, from 0.8° < |β| < 3.0°.
+- 664 stars were processed (329 ETZ, 335 control).
+
+**Data.**
+- TESS-SPOC FFI light curves (MAST HLSP), fetched by deterministic URL, streamed into memory and discarded. Sectors come
+  from `tess-point` (MAST's catalogue API was hanging), with at most 3 released sectors per star.
+- **1246 light curves:** 785 ETZ (307 stars), 461 control (199 stars).
+- Availability differs: 93% of ETZ stars vs 59% of controls have TESS-SPOC light curves. ETZ stars appear over-represented
+  in targeted lists, so rates are compared **per light curve**.
+
+**Search** (`src/exp_d_dips.py`).
+- PDCSAP flux, quality = 0, 1.5 d running-median detrend, 30 min bins.
+- An event is ≥ 3 consecutive bins below −4σ (robust).
+- Classes, in order:
+  - *edge*: within 0.5 d of a gap or sector edge;
+  - *systematic*: the same time, ±0.5 d, in ≥ 3 other stars in the sector;
+  - *periodic*: repeats in the same star with similar depth and duration (eclipsing binaries, planets);
+  - *shallow*: S/N < 7;
+  - *aperiodic*: everything else.
+
+**Validation.**
+- One Boyajian-like skewed dip was injected per light curve (1246 in total; depth 0.2–20%, 0.5–4 d) and searched with
+  identical code.
+- **Recovery:** 85% at S/N 7–10, 86% at S/N 10–20, 89% at S/N 20–50, 91% above 50; 26% at S/N 3–5.
+- **By depth:** 36% for < 0.5%, 65% for 0.5–1%, 78% for 1–2%, 86% for 2–5%, 94% for 5–10%, 89% for 10–30%.
+- Losses at high S/N come from injections that land near gaps.
+
+**Results.**
+
+| | light curves | edge | systematic | periodic | shallow | **aperiodic** | aperiodic per LC |
+|---|---|---|---|---|---|---|---|
+| ETZ | 785 | 135 | 57 | 30 | 16 | **15** (14 stars) | 0.019 |
+| control | 461 | 69 | 14 | 7 | 6 | **12** (10 stars) | 0.026 |
+
+- **No ETZ excess.** 15 aperiodic events are observed where the control rate predicts 20.4.
+- **No Boyajian-like events in the ETZ** (deep, long, asymmetric dips):
+  - Every ETZ aperiodic event is short, 1.5–10 h. The longest lasts 0.44 d at 0.45% depth.
+  - Most are on M dwarfs, where natural explanations are single eclipses of long-period binaries, single planet transits,
+    or residual systematics on faint targets.
+  - One star with two events, TIC 429604969 (EPIC 202081129), is a catalogued eclipsing binary (VSX type E).
+  - Others are catalogued rotational variables (VSX ROT, NSV 3377).
+- The two longest aperiodic events in the whole run are both in control stars and both on known variables: EPIC
+  206133054 (VAR) and V0808 Tau (RS CVn).
+
+**Verdict.**
+- Null: ETZ stars do not show more aperiodic dimming than matched control stars, and no Boyajian-like event is seen.
+- Limits:
+  - at most 3 sectors per star (about 80 d);
+  - FFI cadence, 30 min bins;
+  - sensitive to ≳ 1–2% dips lasting ≳ 1.5 h;
+  - 307 ETZ stars within 100 pc.
+- Short, unexplained single dips are listed in `results/exp_d_aperiodic_stars.csv` for anyone wanting to check them
+  against eclipsing-binary and TOI lists. None is a Boyajian-like event, and none is a strong anomaly.
+
+Files: `results/exp_d_summary.json`, `results/exp_d_events.csv`, `results/exp_d_aperiodic_stars.csv`,
+`results/exp_d/ledger.jsonl` (per-star records including injections).
