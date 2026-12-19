@@ -204,7 +204,11 @@ Files:
 - **One object, 2005 QQ87, comes out as an L5 tadpole** (Δλ −174° to −36° over ±500 yr; i = 34°, e = 0.30, H = 22.8).
   - **This is already published**: arXiv:2604.13296 lists it as an L5 tadpole and arXiv:2410.20015 as an Earth "jumping"
     co-orbital. It is a blind recovery, not a discovery.
-  - A longer ±3000 yr check with Mercury, Mars and Saturn added is in `results/exp_c4_robust_3000yr.json`.
+  - **A longer ±3000 yr check** (6 planets, dt = 0.2 d; `results/exp_c4_robust_3000yr.json`) shows it is a tadpole only
+    from about −500 to +500 yr and a horseshoe/transient outside that, i.e. a "jumping" co-orbital, as published.
+  - In the same run:
+    - 2010 TK7 stays an L4 tadpole for about 4500 yr, then jumps to L5. Connors et al. (2011) describe this behaviour.
+    - 2020 XL5 is an L4 tadpole over about 4000 yr of the window.
 - 2024 JR16 comes out as a horseshoe here, but tadpole in arXiv:2604.13296. That disagreement is within the limits of this
   simple model.
 - **No unreported long-lived co-orbital was found.** Every co-orbital class membership we derive matches the published

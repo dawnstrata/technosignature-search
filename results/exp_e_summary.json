@@ -1,0 +1,155 @@
+{
+ "n_etz": 824,
+ "n_total": 158528,
+ "etz": {
+  "frac_ruwe_gt1.4": 0.18810679611650485,
+  "frac_multipeak": 0.061893203883495146,
+  "frac_nss": 0.04611650485436893,
+  "frac_gaia_variable": 0.08131067961165049,
+  "frac_w3_chi_gt3": 0.0,
+  "median_w3_chi": -0.3166584878720834,
+  "frac_wise_var": 0.0036407766990291263,
+  "frac_planet_host": 0.0036407766990291263,
+  "median_bp_rp": 2.6475706,
+  "median_dMG": -0.018783531953921795,
+  "median_dist": 77.60810168281401,
+  "median_vtan": 32.344168840140284
+ },
+ "tests": {
+  "frac_ruwe_gt1.4": {
+   "etz": 0.18810679611650485,
+   "par_mean": 0.1852364059594515,
+   "par_std": 0.013151182314956036,
+   "z_par": 0.2182609964876712,
+   "rank_among_16_par": 7,
+   "gc_median": 0.20461792333079462,
+   "p_gc_two_sided": 0.452,
+   "gc_rank_frac": 0.226
+  },
+  "frac_multipeak": {
+   "etz": 0.061893203883495146,
+   "par_mean": 0.0843712547937089,
+   "par_std": 0.009240475567371023,
+   "z_par": -2.432564292425147,
+   "rank_among_16_par": 0,
+   "gc_median": 0.09771541443053071,
+   "p_gc_two_sided": 0.012,
+   "gc_rank_frac": 0.006
+  },
+  "frac_nss": {
+   "etz": 0.04611650485436893,
+   "par_mean": 0.02767205661263212,
+   "par_std": 0.006715097619033522,
+   "z_par": 2.746713344785515,
+   "rank_among_16_par": 16,
+   "gc_median": 0.035865551050410206,
+   "p_gc_two_sided": 0.168,
+   "gc_rank_frac": 0.916
+  },
+  "frac_gaia_variable": {
+   "etz": 0.08131067961165049,
+   "par_mean": 0.07866515146024969,
+   "par_std": 0.011565077319176074,
+   "z_par": 0.22875144526826882,
+   "rank_among_16_par": 10,
+   "gc_median": 0.08565463763793618,
+   "p_gc_two_sided": 0.74,
+   "gc_rank_frac": 0.37
+  },
+  "frac_w3_chi_gt3": {
+   "etz": 0.0,
+   "par_mean": 0.0009100656571004978,
+   "par_std": 0.0024882943403896365,
+   "z_par": -0.3657387481570981,
+   "rank_among_16_par": 0,
+   "gc_median": 0.0,
+   "p_gc_two_sided": 1.0,
+   "gc_rank_frac": 0.0
+  },
+  "median_w3_chi": {
+   "etz": -0.3166584878720834,
+   "par_mean": -0.29532766227130103,
+   "par_std": 0.08901501215815583,
+   "z_par": -0.2396317776476085,
+   "rank_among_16_par": 5,
+   "gc_median": -0.12058823142106515,
+   "p_gc_two_sided": 0.152,
+   "gc_rank_frac": 0.076
+  },
+  "frac_wise_var": {
+   "etz": 0.0036407766990291263,
+   "par_mean": 0.0026538149495725443,
+   "par_std": 0.0012846367111205236,
+   "z_par": 0.7682808228294404,
+   "rank_among_16_par": 12,
+   "gc_median": 0.004735669646861824,
+   "p_gc_two_sided": 0.776,
+   "gc_rank_frac": 0.388
+  },
+  "frac_planet_host": {
+   "etz": 0.0036407766990291263,
+   "par_mean": 0.004089301454292652,
+   "par_std": 0.00247350525622163,
+   "z_par": -0.18133163620143822,
+   "rank_among_16_par": 8,
+   "gc_median": 0.003110419906687403,
+   "p_gc_two_sided": 0.78,
+   "gc_rank_frac": 0.61
+  },
+  "median_bp_rp": {
+   "etz": 2.6475706,
+   "par_mean": 2.5801001843750004,
+   "par_std": 0.02700135732808456,
+   "z_par": 2.498778665279258,
+   "rank_among_16_par": 16,
+   "gc_median": 2.58272505,
+   "p_gc_two_sided": 0.048,
+   "gc_rank_frac": 0.976
+  },
+  "median_dMG": {
+   "etz": -0.018783531953921795,
+   "par_mean": -0.027733306466250968,
+   "par_std": 0.014684174592444211,
+   "z_par": 0.6094843435690493,
+   "rank_among_16_par": 13,
+   "gc_median": -0.02308089344374653,
+   "p_gc_two_sided": 0.784,
+   "gc_rank_frac": 0.608
+  },
+  "median_dist": {
+   "etz": 77.60810168281401,
+   "par_mean": 78.62352549419978,
+   "par_std": 0.6468833617699976,
+   "z_par": -1.5697170021615297,
+   "rank_among_16_par": 0,
+   "gc_median": 78.82649652622132,
+   "p_gc_two_sided": 0.3,
+   "gc_rank_frac": 0.15
+  },
+  "median_vtan": {
+   "etz": 32.344168840140284,
+   "par_mean": 31.922267235171383,
+   "par_std": 0.949337011455527,
+   "z_par": 0.444417103597426,
+   "rank_among_16_par": 11,
+   "gc_median": 30.402238017464448,
+   "p_gc_two_sided": 0.504,
+   "gc_rank_frac": 0.748
+  }
+ },
+ "power": {
+  "frac_ruwe_gt1.4": {
+   "base_frac": 0.18810679611650485,
+   "factor_for_80pct_power_at_z3": 1.3
+  },
+  "frac_nss": {
+   "base_frac": 0.04611650485436893,
+   "factor_for_80pct_power_at_z3": 1.1
+  },
+  "frac_gaia_variable": {
+   "base_frac": 0.08131067961165049,
+   "factor_for_80pct_power_at_z3": 1.5
+  }
+ },
+ "n_tests": 24
+}

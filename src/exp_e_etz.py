@@ -34,6 +34,8 @@ df["dist"] = 1000 / df.parallax
 df["vtan"] = 4.74047 * np.hypot(df.pmra, df.pmdec) / df.parallax
 cand = pd.read_csv("results/exp_a_candidates.csv")
 df["w3x"] = df.source_id.isin(cand[cand.band == "W3"].source_id)
+chi3 = pd.read_csv("results/exp_a_chi_W3.csv.gz")
+df = df.merge(chi3.rename(columns={"chi": "chi3"}), on="source_id", how="left")
 vf = df.var_flag.fillna("nnnn").astype(str)
 df["wvar"] = vf.str.contains("[5-9]")
 # exoplanet hosts
@@ -51,7 +53,8 @@ props = {
     "frac_multipeak": lambda s: (s.ipd_frac_multi_peak > 2).mean(),
     "frac_nss": lambda s: (s.non_single_star > 0).mean(),
     "frac_gaia_variable": lambda s: (s.phot_variable_flag == "VARIABLE").mean(),
-    "frac_w3_excess": lambda s: s.w3x.mean(),
+    "frac_w3_chi_gt3": lambda s: (s.chi3.dropna() > 3).mean(),
+    "median_w3_chi": lambda s: s.chi3.median(),
     "frac_wise_var": lambda s: s.wvar.mean(),
     "frac_planet_host": lambda s: s.host.mean(),
     "median_bp_rp": lambda s: s.bp_rp.median(),
@@ -88,13 +91,14 @@ ntest = len(props) * 2
 for k in props:
     a_par = np.array([p[k] for p in par]); a_gc = np.array([g[k] for g in gc])
     zpar = (real[k] - a_par.mean()) / a_par.std(ddof=1)
-    p_gc = 2 * min((a_gc >= real[k]).mean(), (a_gc <= real[k]).mean())
+    p_gc = min(1.0, 2 * min((a_gc >= real[k]).mean(), (a_gc <= real[k]).mean()))
+    rank_par = int((a_par < real[k]).sum())  # 0..16 among the 16 parallel strips
     res["tests"][k] = dict(etz=real[k], par_mean=float(a_par.mean()), par_std=float(a_par.std(ddof=1)),
-                           z_par=float(zpar), gc_median=float(np.median(a_gc)), p_gc_two_sided=float(p_gc),
+                           z_par=float(zpar), rank_among_16_par=rank_par, gc_median=float(np.median(a_gc)), p_gc_two_sided=float(p_gc),
                            gc_rank_frac=float((a_gc < real[k]).mean()))
 # power: binary properties, inject enhancement into ETZ
 power = {}
-for k, col in (("frac_ruwe_gt1.4", lambda s: s.ruwe > 1.4), ("frac_w3_excess", lambda s: s.w3x),
+for k, col in (("frac_ruwe_gt1.4", lambda s: s.ruwe > 1.4), ("frac_nss", lambda s: s.non_single_star > 0),
                ("frac_gaia_variable", lambda s: s.phot_variable_flag == "VARIABLE")):
     base_flag = col(df[etz]).values
     p0 = base_flag.mean()

@@ -106,6 +106,7 @@ for band, mmin in (("3", 3.8), ("4", -0.4)):
                            blend_rate=float((db.chi > 5).mean()) if len(db) else None,
                            clean_rate=float((dc.chi > 5).mean()), injection_recovery_chi5=inj,
                            median_sig=float(dc.sig.median()))
+    dc[["source_id", "chi"]].to_csv(f"results/exp_a_chi_W{band}.csv.gz", index=False, compression="gzip")
     c = dc[dc.chi > 5].copy(); c["band"] = "W" + band
     cand_all.append(c)
 cand = pd.concat(cand_all)

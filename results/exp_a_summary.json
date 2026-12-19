@@ -1,50 +1,50 @@
 {
- "n_rows_fetched": 91853,
- "n_clean_ms": 50734,
- "n_blend_ms": 11812,
+ "n_rows_fetched": 158528,
+ "n_clean_ms": 90084,
+ "n_blend_ms": 20838,
  "W3": {
-  "n_tested_clean": 11685,
-  "n_chi_gt5": 13,
-  "n_chi_lt_m5": 4,
-  "expected_chance_alignment": 6.77,
-  "n_tested_blend": 5820,
-  "n_blend_chi_gt5": 3,
-  "blend_rate": 0.0005154639175257732,
-  "clean_rate": 0.0011125374411638854,
+  "n_tested_clean": 20611,
+  "n_chi_gt5": 15,
+  "n_chi_lt_m5": 5,
+  "expected_chance_alignment": 10.75,
+  "n_tested_blend": 10482,
+  "n_blend_chi_gt5": 4,
+  "blend_rate": 0.00038160656363289447,
+  "clean_rate": 0.0007277667265052642,
   "injection_recovery_chi5": {
    "0.05": 0.0,
    "0.1": 0.0,
-   "0.2": 0.3396666666666667,
-   "0.5": 0.9696666666666667,
-   "1.0": 0.9956666666666667
+   "0.2": 0.327,
+   "0.5": 0.967,
+   "1.0": 0.9916666666666667
   },
-  "median_sig": 0.041533119314590375
+  "median_sig": 0.04207136793592526
  },
  "W4": {
-  "n_tested_clean": 2133,
-  "n_chi_gt5": 2,
-  "n_chi_lt_m5": 3,
-  "expected_chance_alignment": 0.36,
-  "n_tested_blend": 1304,
+  "n_tested_clean": 4069,
+  "n_chi_gt5": 1,
+  "n_chi_lt_m5": 7,
+  "expected_chance_alignment": 0.56,
+  "n_tested_blend": 2553,
   "n_blend_chi_gt5": 0,
   "blend_rate": 0.0,
-  "clean_rate": 0.0009376465072667605,
+  "clean_rate": 0.0002457606291472106,
   "injection_recovery_chi5": {
    "0.05": 0.0,
    "0.1": 0.0,
    "0.2": 0.0,
-   "0.5": 0.1422976501305483,
-   "1.0": 0.6553524804177546
+   "0.5": 0.11663685152057245,
+   "1.0": 0.6200357781753131
   },
-  "median_sig": 0.16466023256485424
+  "median_sig": 0.3389158708309224
  },
- "n_candidates_any_band": 15,
+ "n_candidates_any_band": 16,
  "n_both_bands": 0,
  "validation_patel2014": {
   "patel_total": 225,
-  "patel_in_stream": 50,
+  "patel_in_stream": 101,
   "W3": {
-   "lit_excess_in_stream": 1,
+   "lit_excess_in_stream": 2,
    "lit_in_tested_set": 0,
    "recovered_chi5": 0,
    "recovered_chi3": 0,
@@ -52,37 +52,43 @@
    "missed": []
   },
   "W4": {
-   "lit_excess_in_stream": 43,
-   "lit_in_tested_set": 13,
+   "lit_excess_in_stream": 89,
+   "lit_in_tested_set": 16,
    "recovered_chi5": 1,
    "recovered_chi3": 5,
    "lit_excess_mag_of_tested": [
     0.225,
     0.28,
+    0.213,
     0.248,
     0.297,
     0.297,
     0.227,
+    0.189,
     0.22,
     0.411,
     0.174,
     0.185,
     0.166,
     0.175,
+    0.218,
     0.174
    ],
    "missed": [
     16908,
     19793,
+    23443,
     35198,
     48423,
     62492,
     64461,
+    66901,
     71718,
     101163,
     102727,
     103131,
     107457,
+    115819,
     118008
    ]
   }
