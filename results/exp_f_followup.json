@@ -1,0 +1,11 @@
+{
+ "n": 58,
+ "n_rv": 30,
+ "n_vtot_gt85": 19,
+ "n_nuv": 0,
+ "n_nuv_ctl": 20,
+ "n_ctl": 174,
+ "frac_nuv_detected": 0.0,
+ "frac_nuv_detected_ctl": 0.11494252873563218,
+ "n_uv_bright_resid_lt_m1": 0
+}

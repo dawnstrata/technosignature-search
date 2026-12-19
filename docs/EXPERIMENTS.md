@@ -301,3 +301,50 @@ contamination its critics found (Ren et al. 2024: background dust-obscured galax
 
 Files: `results/exp_a_summary.json`, `results/exp_a_candidates.csv`, `results/exp_a_candidates_vizier.csv`,
 `results/exp_a_chi_W3.csv.gz`, `results/exp_a_chi_W4.csv.gz`, `results/wise_counts.json`.
+
+---
+
+## Experiment F: "too faint for their colour" main-sequence stars (partial-swarm dimming test) (2026-12-19, done: **null**)
+
+**Idea.** An opaque, grey structure partly enclosing a star would dim it at fixed colour. The star would then sit below the
+main sequence in a Gaia colour–magnitude diagram, and should also show mid-IR waste heat (Zackrisson et al. 2018 discuss
+Gaia-luminosity tests). This is a DR3, 100 pc version with kinematic, UV and IR controls (`src/exp_f_underluminous.py`,
+`src/exp_f_followup.py`).
+
+**Selection.** 157 964 stars:
+- parallax_over_error > 20, RUWE < 1.2, ipd_frac_multi_peak ≤ 1;
+- BP/RP excess factor within 3σ of its colour locus;
+- 0.5 < BP−RP < 4.
+"Under-luminous" means ΔM_G > +1.5 mag below the low-velocity main-sequence locus, but not on the white-dwarf side
+(ΔM_G < 4).
+
+**Positive control (kinematics).** Metal-poor subdwarfs are under-luminous and fast. The under-luminous fraction rises
+from 0.06% (v_tan < 50 km/s) through 0.14% (50–85) and 1.1% (85–150) to **26%** (v_tan > 150 km/s). The test sees the known
+natural population clearly.
+
+**Candidates.**
+- 116 under-luminous stars with v_tan < 85 km/s; 58 of them are bright (G < 17) with parallax_over_error > 50, the
+  "shortlist".
+- Faint ones (G > 19, 42 stars) are dominated by unreliable BP photometry for red stars.
+
+**Follow-up of the 58.**
+- *Radial velocity:* 30 have Gaia RVs, and 19 of those have total space velocity > 85 km/s, up to 383 km/s. They are thick-disc
+  or halo subdwarfs that only looked slow on the sky.
+- *GALEX NUV:* **0/58 detected, against 20/174 (11.5%) of colour-matched normal stars.** That is the opposite of what an
+  unresolved white-dwarf companion would give (UV-bright). It matches old, inactive, metal-poor stars.
+- *Mid-IR:* **none of the 116 has a W3 excess.**
+  - The test is limited: most are too faint in W3 for the Experiment A test.
+  - Still, no star shows the combination a grey re-radiating swarm predicts (under-luminous plus warm excess).
+
+**Verdict.** Null.
+- Under-luminous stars in 100 pc are explained as a population by metal-poor (sub)dwarfs: the kinematic trend, high
+  RVs, and UV faintness.
+- 9 shortlisted stars have low total velocity (< 72 km/s) and remain unexplained individually. They are Gaia DR3
+  2599345341757507712, 4797086944709982336, 3191401773149568256, 3388855610318377856, 5137752892950413184,
+  3653661440994811136, 2970924952769347712, 6426294621360844160 and 1599181220981575168.
+- Their natural explanations are metal-poor thin-disc stars (low-velocity tail), wrong or blended photometry, or
+  unrecognised binaries.
+- A spectrum ([Fe/H]) settles each one. Low priority.
+
+Files: `results/exp_f_summary.json`, `results/exp_f_underluminous.csv`, `results/exp_f_shortlist*.csv`,
+`results/exp_f_followup.csv/json`.
