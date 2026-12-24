@@ -1,0 +1,29 @@
+Orbital elements:  2011 GC
+   Perihelion 2011 May 3.65315 +/- 8.94e-5 TT = 15:40:32 (JD 2455685.15315)
+Epoch 2011 Jun 21.0 TT = JDT 2455733.5   Earth MOID: 0.1337   Ma: 0.0858
+M  14.15538175 +/- 0.0017           (J2000)                      Find_Orb
+n   0.29278809 +/- 3.67e-5          Peri.  342.11874 +/- 0.00015
+a   2.24612420 +/- 0.000188         Node   242.41958 +/- 0.00021
+e   0.4916147 +/- 3.85e-5           Incl.    2.53321 +/- 0.00013
+P   3.36628                H 22.06  G  0.15   U  5.9
+q 1.14189649 +/- 9.05e-6    Q 3.35035191 +/- 0.000366
+77 of 79 observations 2011 Apr. 1-June 21; mean residual 0".44
+# State vector (heliocentric equatorial J2000):
+#   -0.020536996318  -1.166853260707  -0.478618723428 AU
+#  +17.708404746563  -4.737827187478  -1.189610546341 mAU/day
+# MOIDs: Me  0.688357 Ve  0.420107 Ea  0.133664 Ma  0.085802
+# MOIDs: Ju  1.634733 Sa  5.807474 Ur 16.131141 Ne 26.464828
+# 1 oppositions
+# Elements written: 24 Dec 2026 12:09:55 (JD 2461399.006893)
+# Full range of obs: 2011 Apr. 1-June 21 (79 observations)
+# Find_Orb ver: 2026 Nov 18
+# Perturbers: 00000468 ;  JPL DE-440
+# Tisserand relative to Earth: 3.05285
+# Barbee-style encounter velocity: 4.7181 km/s
+# Diameter 159.3 meters (assuming 10% albedo)
+# Score: 0.493805
+#  $Name=2011%20GC  $Ty=2011  $Tm=05  $Td=03.653152  $MA=14.15538
+#  $ecc=0.4916147  $Eqnx=2000.
+#  $a=2.2461242  $Peri=342.11875  $Node=242.41959  $Incl=2.53321
+#  $EpJD=2455733.500  $q=1.141896  $T=2455685.153152  $H=22.1
+# Sigmas avail: 1

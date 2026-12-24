@@ -5,3 +5,14 @@ data/cache/
 .DS_Store
 data/
 results/*.log
+tools/
+alt_eph.txt
+results/fo/**
+!results/fo/*/
+!results/fo/*/elements.txt
+!results/fo/*/eph_*.txt
+results/fo/t[0-9]/
+results/fo/grav_all/
+results/fo/a2_all/
+src/fo_fit.py
+results/census/*_run.log

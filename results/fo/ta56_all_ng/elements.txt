@@ -1,0 +1,33 @@
+Orbital elements:  (883607)
+   Perihelion 2026 Jan 13.39936 +/- 0.000668 TT =  9:35:04 (JD 2461053.89936)
+A1: (6.61 +/- 5.22)e-11   A2: (-36.62 +/- 5.85)e-13 AU/day^2
+Epoch 2026 Jun 10.0 TT = JDT 2461201.5   Earth MOID: 0.4053   Ju: 0.1782
+M  32.90548385 +/- 0.00015          (J2000)                      Find_Orb
+n   0.22293591 +/- 6.84e-8          Peri.  359.70219 +/- 0.00007
+a   2.69370084 +/- 5.51e-7          Node   173.87594 +/- 0.000025
+e   0.7815567 +/- 1.02e-7           Incl.   32.32757 +/- 0.000013
+P   4.42104                H 18.22  G  0.15   U  1.9
+q 0.58842083 +/- 2.66e-7    Q 4.79898086 +/- 1.09e-6
+95 of 102 observations 2007 Sept. 14-2026 June 10; mean residual 0".33
+# State vector (heliocentric equatorial J2000):
+#   +1.308726933530  -1.757619285662  +0.194556708064 AU
+#  +12.219283610757  -3.130566739506  -0.225139994074 mAU/day
+# MOIDs: Me  0.198590 Ve  0.129436 Ea  0.405333 Ma  0.766067
+# MOIDs: Ju  0.178214 Sa  4.773116 Ur 15.295608 Ne 25.104504
+# 6 oppositions
+# Elements written: 24 Dec 2026 11:53:22 (JD 2461398.995403)
+# Full range of obs: 2007 Sept. 14-2026 June 10 (102 observations)
+# Find_Orb ver: 2026 Nov 18
+# Perturbers: 000007fe (Merc-Pluto plus Luna);  JPL DE-440
+# Tisserand relative to Earth: 2.10158
+# Tisserand relative to Jupiter: 2.69022
+# Earth encounter velocity 28.4355 km/s
+# Barbee-style encounter velocity: 30.9462 km/s
+# Diameter 933.6 meters (assuming 10% albedo)
+# Score: 0.686075
+#  $Name=(883607)  $Ty=2026  $Tm=01  $Td=13.399356  $MA=32.90548
+#  $ecc=0.7815567  $Eqnx=2000.
+#  $a=2.6937008  $Peri=359.70220  $Node=173.87595  $Incl=32.32757
+#  $EpJD=2461201.500  $q=0.588421  $T=2461053.899356  $H=18.2
+# Sigmas avail: 1
+# Sigma_A1: 5.22e-11   Sigma_A2: 5.85e-13

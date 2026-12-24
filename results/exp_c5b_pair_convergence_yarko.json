@@ -1,0 +1,221 @@
+{
+ "T0": 2461000.5,
+ "years": 20000,
+ "n_clones": 200,
+ "dt_d": 1.0,
+ "pairs": [
+  {
+   "pair": "2011 GC - 2021 GC6",
+   "role": "candidate",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.417910447761194,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": -394.94592744695416,
+   "convergence_range_yr": [
+    -2972.3430527036276,
+    -152.97905544147855
+   ],
+   "nominal_now_dOmega": 0.04564894539907982,
+   "nominal_now_dvarpi": 0.47082667569566183,
+   "nominal_min_dist_deg": 0.2068221239667777,
+   "nominal_min_dist_at_yr": -344.95277207392195,
+   "nominal_min_sep_km": 104365.64092976459,
+   "nominal_min_sep_at_yr": -281.6016427104723,
+   "nominal_vrel_at_min_ms": 93.00962313076599,
+   "frac_encounter_lt_1e5km": 0.3482587064676617,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 144870.06294298152,
+   "encounter_epochs_yr_5_50_95": [
+    -5635.620670773443,
+    -475.87268993839837,
+    -97.74140999315541
+   ],
+   "min_earth_dist_au": [
+    0.004653523997526515,
+    0.0018737783174755526
+   ],
+   "arcs_d": [
+    "81",
+    "54"
+   ]
+  },
+  {
+   "pair": "2020 VU4 - 2025 TR11",
+   "role": "candidate",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.15920398009950248,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": -10586.050650239562,
+   "convergence_range_yr": [
+    -15468.132238193019,
+    -8240.121834360027
+   ],
+   "nominal_now_dOmega": 3.6968867541318673,
+   "nominal_now_dvarpi": 0.7132596277708103,
+   "nominal_min_dist_deg": 0.8271482047489302,
+   "nominal_min_dist_at_yr": -8573.826146475018,
+   "nominal_min_sep_km": 162732.17145701768,
+   "nominal_min_sep_at_yr": -11272.054757015743,
+   "nominal_vrel_at_min_ms": 187.350674577795,
+   "frac_encounter_lt_1e5km": 0.06965174129353234,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 321424.4255336396,
+   "encounter_epochs_yr_5_50_95": [
+    -18431.528542094456,
+    -9492.837782340863,
+    -4374.87008898015
+   ],
+   "min_earth_dist_au": [
+    0.044429633707887904,
+    0.042302104610614115
+   ],
+   "arcs_d": [
+    "68",
+    "98"
+   ]
+  },
+  {
+   "pair": "2012 QG8 - 2024 GE1",
+   "role": "positive control (Liu+2026)",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.9800995024875622,
+   "nominal_converges": true,
+   "nominal_first_convergence_yr": -54.992470910335385,
+   "median_first_convergence_yr": -54.992470910335385,
+   "convergence_range_yr": [
+    -54.992470910335385,
+    -54.992470910335385
+   ],
+   "nominal_now_dOmega": 0.04633408365981495,
+   "nominal_now_dvarpi": 0.0028449179032747907,
+   "nominal_min_dist_deg": 0.03482804052989014,
+   "nominal_min_dist_at_yr": -39.99452429842574,
+   "nominal_min_sep_km": 132946.77567943046,
+   "nominal_min_sep_at_yr": -5806.499657768652,
+   "nominal_vrel_at_min_ms": 1276.9878711264953,
+   "frac_encounter_lt_1e5km": 0.5870646766169154,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.024875621890547265,
+   "median_min_sep_km": 87985.58748852463,
+   "encounter_epochs_yr_5_50_95": [
+    -2212.6625598904857,
+    -295.94113620807667,
+    -100.67898699520876
+   ],
+   "min_earth_dist_au": [
+    0.0006691649633693197,
+    0.0006345174293500937
+   ],
+   "arcs_d": [
+    "4347",
+    "59"
+   ]
+  },
+  {
+   "pair": "2005 TF - 2024 WS19",
+   "role": "published (Shober 2026)",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.11442786069651742,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": -11418.436687200548,
+   "convergence_range_yr": [
+    -18179.011088295687,
+    -7319.497878165642
+   ],
+   "nominal_now_dOmega": 1.7010776483897132,
+   "nominal_now_dvarpi": 0.26839712818869543,
+   "nominal_min_dist_deg": 0.2153577224282397,
+   "nominal_min_dist_at_yr": -6119.162217659137,
+   "nominal_min_sep_km": 205571.67012106345,
+   "nominal_min_sep_at_yr": -8245.530458590007,
+   "nominal_vrel_at_min_ms": 75.1224630482977,
+   "frac_encounter_lt_1e5km": 0.0945273631840796,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 252700.8101125271,
+   "encounter_epochs_yr_5_50_95": [
+    -16624.30143737166,
+    -7539.247091033539,
+    -949.0948665297751
+   ],
+   "min_earth_dist_au": [
+    0.039669900656492764,
+    0.035956061207319784
+   ],
+   "arcs_d": [
+    "4173",
+    "46"
+   ]
+  },
+  {
+   "pair": "2010 RB130 - 2014 SS1",
+   "role": "chance comparison",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.472636815920398,
+   "nominal_converges": true,
+   "nominal_first_convergence_yr": -189.97399041752226,
+   "median_first_convergence_yr": -259.9644079397673,
+   "convergence_range_yr": [
+    -525.9279945242984,
+    -189.97399041752226
+   ],
+   "nominal_now_dOmega": 1.6838490765655934,
+   "nominal_now_dvarpi": 0.28330620322759614,
+   "nominal_min_dist_deg": 0.03176009151731665,
+   "nominal_min_dist_at_yr": -329.9548254620123,
+   "nominal_min_sep_km": 532884.7879844175,
+   "nominal_min_sep_at_yr": -19504.591375770022,
+   "nominal_vrel_at_min_ms": 2300.5648332078404,
+   "frac_encounter_lt_1e5km": 0.04477611940298507,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 398631.145346931,
+   "encounter_epochs_yr_5_50_95": [
+    -17884.862970568105,
+    -8631.734428473648,
+    -6089.364544832307
+   ],
+   "min_earth_dist_au": [
+    0.01730659677640252,
+    0.013857680068158651
+   ],
+   "arcs_d": [
+    "32",
+    "1018"
+   ]
+  },
+  {
+   "pair": "2007 RS12 - 2019 LG5",
+   "role": "chance comparison",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 1.4394160631439377,
+   "nominal_now_dvarpi": 0.852334997004732,
+   "nominal_min_dist_deg": 1.1251528233888477,
+   "nominal_min_dist_at_yr": -3374.5379876796715,
+   "nominal_min_sep_km": 276388.10471706936,
+   "nominal_min_sep_at_yr": -2488.249144421629,
+   "nominal_vrel_at_min_ms": 163.68558641168738,
+   "frac_encounter_lt_1e5km": 0.04975124378109453,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 394379.31925948727,
+   "encounter_epochs_yr_5_50_95": [
+    -16749.406707734426,
+    -5073.092402464065,
+    -2595.112388774812
+   ],
+   "min_earth_dist_au": [
+    0.16054868867209887,
+    0.17344081287447094
+   ],
+   "arcs_d": [
+    "36",
+    "1070"
+   ]
+  }
+ ]
+}

@@ -208,6 +208,93 @@ Data:
   - not in Liu et al. 2026 (ApJ 1007, 50), Shober 2026 (ApJ 1000, 254), arXiv:2601.03990 or Skydex;
   - Liu et al.'s Table 4 was read only in summary.
 
+### C6. 2016 TA56: does the non-gravitational detection survive without the 2007 night? (2026-12-24, `src/exp_c6_ta56_refit.py`)
+
+**Method.**
+- Find_Orb (Bill Gray; built locally, DE440) fitted to all 102 MPC observations of 883607 (2016 TA56).
+- Gravity only, then with radial and transverse terms A1, A2 (r⁻² law).
+- Repeated without the single 2007 night (12 observations, stations 568 and T14), and without both 2007 and 2026.
+- Residuals inspected by year.
+
+**Results** (`results/exp_c6_ta56_refit.json`).
+
+| Data | Fit | Obs used | rms | A2 (au d⁻²) |
+|---|---|---|---|---|
+| all (2007–2026) | gravity | 95/102 | 0.42″ | – |
+| all | A1 + A2 | 95/102 | 0.33″ | (−3.66 ± 0.59) × 10⁻¹² (6.3σ) |
+| no 2007 (2016–2026) | gravity | 87/90 | 0.39″ | – |
+| no 2007 | A1 + A2 | 86/90 | 0.37″ | (−4.0 ± 4.5) × 10⁻¹² (0.9σ) |
+| no 2007, no 2026 | A1 + A2 | | | (+1.6 ± 8.9) × 10⁻¹² |
+
+- JPL's solution: A2 = (−3.19 ± 0.36) × 10⁻¹². Our all-data value agrees.
+- In the gravity-only all-data fit, the 2007 night itself fits well (0.10″ rms). The misfit shows up in 2026
+  (G37, 1.34″) and as a −0.42″ RA offset in 2017. Without 2007, everything fits with gravity alone.
+- **So the A2 detection rests entirely on the 2007 precovery night.** Without it, the value is the same but its error
+  grows eightfold. There is no tension, and also no independent confirmation.
+- **Decisive test** (`results/exp_c6_ta56_ephem_diff.json`): the gravity-only (no-2007) and A1 + A2 (all-data)
+  predictions differ by 0.8–1.3″ in Oct–Dec 2029 (V ≈ 22.8), and by **4–11″ in Aug–Oct 2030 (V 20.5–22.2)**.
+  Their 1σ uncertainties are about 0.02″ (gravity) and up to 0.6″ (A1 + A2). Astrometry in 2030 decides it, unless the
+  2007 measurements are re-reduced first.
+
+### C7. 2011 GC – 2021 GC6: precovery, ITF search, refit and a Yarkovsky re-run (2026-12-24)
+
+**Refit** (Find_Orb, gravity only, DE440; `results/fo/2011_GC/`, `results/fo/2021_GC6/`).
+- 2011 GC: 77 of 79 observations used, 2011 Apr 1 – Jun 21, rms 0.44″.
+- 2021 GC6: 58 of 58 used, 2021 Apr 9 – Jun 2, rms 0.34″.
+- The elements match JPL's: a = 2.2461 / 2.2501 au, e = 0.4916 / 0.4918, i = 2.533° / 2.526°, Ω = 242.42° / 242.33°,
+  ω = 342.12° / 341.88°.
+
+**Where could precoveries be?** (Find_Orb daily ephemerides with 1σ sky uncertainty, 2004–2035.)
+- 2011 GC is brighter than V = 23.5, with a usable 3σ uncertainty (< 2°), on only 200 days in 2011 and 35 days in Feb–Mar 2021.
+  - In 2021 it peaks at V ≈ 23.1, with 1σ ≈ 1500″ along track.
+  - Every other apparition from 2004 to 2026 is fainter than V ≈ 24.4.
+- 2021 GC6 is brighter than V = 23.5 only in 2021, its discovery apparition. It is fainter than V ≈ 25 in 2011, 2014, 2017 and 2024.
+- **Future:** neither gets brighter than V ≈ 23.8 (2011 GC, Aug 2028) or V ≈ 24.6 (2021 GC6, Jan 2031) before 2035.
+  - Both sky uncertainties are then 0.5–0.7°.
+  - Recovery needs a targeted deep search: a wide-field 4-m-class or Rubin-depth survey.
+  - 2028 is the best chance.
+- Archival precovery (SSOIS, DECam, PS1, ZTF) is therefore only plausible in 2021 for 2011 GC (V ≈ 23.1–23.5, which
+  needs DECam or HSC depth). No other window reaches V < 22.
+
+**ITF search** (`src/exp_c7_itf_precovery.py`, MPC Isolated Tracklet File of 2026-12-19, 8.9 M detections).
+- Match criteria:
+  - within 3σ + 120″ of the prediction, on a usable day;
+  - reported magnitude within 2 mag of the prediction;
+  - tracklet rate within 30% and direction within 30° of the predicted motion.
+- Positive control: each object's own MPC observations pass the same position filter (79/79 and 58/58).
+- Sky-shifted controls: the predictions offset by ±3° and ±6° in RA.
+- Results:
+  - 2021 GC6: 0 ITF detections anywhere near the prediction, nominal or shifted.
+  - 2011 GC: 3 motion-consistent G96 tracklets on 2021 Feb 5 (C4R5PU2, C4R5Q52, C4R5VH2; V 21.4–22.4).
+    - They sit 1.0–1.5° from the prediction, 2.3–2.5σ along track. Two are 2–3° across track. They are 1–2 mag
+      brighter than predicted.
+    - Each one, added to the 2011 arc, is rejected by Find_Orb. Even with the outlier rejection switched off, the best
+      link leaves ~3500″ residuals on the 2021 points.
+    - The +6° shifted control finds a comparable motion-consistent tracklet. **Not a recovery.**
+- **ITF result: null.** No unlinked detection extends either orbit.
+
+**Yarkovsky re-run** (`src/exp_c5b_pair_convergence_yarko.py`).
+- C5 repeated with 200 clones per body.
+- Each clone also gets a random transverse drift A2 ∈ [−A2max, +A2max], with A2max = 4.6 × 10⁻¹⁴ × (0.49 km / D)
+  au d⁻² (Bennu's measured value scaled as 1/D; D from H at albedo 0.15).
+
+**C5b results** (`results/exp_c5b_pair_convergence_yarko.json`; 200 clones per body, 201 clone pairs, 20 kyr).
+
+| Pair | role | < 1e5 km, C5b (C5) | encounter epoch 5/50/95% (yr ago) | < 1e4 km & < 1 m/s |
+|---|---|---|---|---|
+| 2011 GC – 2021 GC6 | candidate | **35%** (37%) | 98 / 476 / 5636 | 0% |
+| 2020 VU4 – 2025 TR11 | candidate | 7% (6%) | 4375 / 9493 / 18432 | 0% |
+| 2012 QG8 – 2024 GE1 | positive control | 59% (55%) | 101 / 296 / 2213 | 2.5% |
+| 2005 TF – 2024 WS19 | published | 10% (10%) | 949 / 7539 / 16624 | 0% |
+| 2010 RB130 – 2014 SS1 | chance | 4.5% (4%) | – | 0% |
+| 2007 RS12 – 2019 LG5 | chance | 5% (2%) | – | 0% |
+
+- Adding Yarkovsky drift and four times as many clones changes nothing. 2011 GC – 2021 GC6 stays at about 60% of the
+  positive control's rate and about 7× the chance rate.
+- The median encounter is now ~0.5 kyr ago, but the spread is wide: 0.1–5.6 kyr.
+- **C7 verdict:** the candidate survives every test we can run from the ground archive. Only new astrometry can
+  sharpen it: a targeted deep recovery of 2011 GC in 2028, or of 2021 GC6 around 2031.
+
 **Verdict for C.**
 - The validation behaved as designed: comet fragments, known young pairs, known dark comets and later-active asteroids all
   came out on top.
@@ -326,6 +413,18 @@ contamination its critics found (Ren et al. 2024: background dust-obscured galax
   - All have modest W3 excesses that a warm debris disc, an unresolved background source or an unrecognised young-star
     status would explain.
 - W4: 5963381431304985344 = **HD 154810** (F5/6V, SIMBAD). No debris-disc paper found in a web search, and it is not on Skydex.
+- **HD 154810 follow-up** (2026-12-24, `src/exp_a2_hd154810.py`, `results/exp_a2_hd154810.json`).
+  - Is the 22 µm excess the star's, or the Galactic background's (l = 342.2°, b = −3.4°)?
+  - Compared with 30 control stars: W4-tested, |b| < 6°, |χ_W4| < 2, W1 5.5–8.5.
+  - Field structure:
+    - Within 60″ of HD 154810 there are **7** "W4 detections" (S/N > 5, W4 < 8.5) on faint W1 > 11 sources: W4
+      knots with no stellar counterpart.
+    - Control median: 0. Only 1 of 30 controls has 7 or more (3%).
+  - The star's own W4 aperture growth curve (w4mag_1 − w4mag_8 = 1.61 mag) is in the top 10% of controls (median 1.16, 95th percentile 1.73).
+  - **Verdict: the excess most likely comes from structured background emission (cirrus or nebulosity).** A
+    debris disc isn't ruled out.
+  - An archival AKARI/IRAS/MSX check through VizieR was tried. The CDS TAP service hung, so it gave no answer.
+  - Next test: a higher-resolution 24 µm image (Spitzer MIPS archive, if covered), or Herschel.
 - SIMBAD (CfA mirror, slow; finished 2026-12-19, `results/exp_a_candidates_simbad.csv`, `results/exp_f_lowvel_simbad.csv`):
   - 31 of 39 mid-IR candidates are identified. TW Hya (TT*) and HD 191089 are recovered; one is an emission-line star
     (TYC 700-548-1, Em*); the rest are catalogued high-proper-motion or field stars with no type that explains the excess.
@@ -523,3 +622,118 @@ search found no formal ETZ-vs-control comparison.
 
 Files: `results/exp_e_summary.json`, `results/exp_e_ext_summary.json`, `results/exp_e_etz_stars.csv` (the 1229 ETZ stars
 within 100 pc).
+
+## Census: all near-Earth-asteroid pairs, short arcs included (2026-12-24, begun: stage 1–2)
+
+C3 used only the 18 667 NEOs with arcs of at least 30 days. This census takes all 43 495 NEAs in the JPL SBDB
+(2026-12-24), including single-night and few-day orbits, and asks of each close pair:
+- Is the excess over chance real?
+- Is the pair two bodies, or one body designated twice?
+- Is it already published?
+- Does it pass the clone close-approach test?
+
+**Stage 1: orbit similarity vs node-randomised control** (`src/census_stage1.py`, `results/census/stage1_*`).
+- Method:
+  - Exact Southworth–Hawkins D_SH for every pair, after a KD-tree pre-filter.
+  - σ_D propagated from each object's element uncertainties.
+  - Difference in mean longitude Δλ at a common epoch, with its propagated uncertainty.
+  - Control: 20 catalogues with every node Ω randomised.
+
+| D_SH < | 0.002 | 0.005 | 0.01 | 0.02 | 0.03 |
+|---|---|---|---|---|---|
+| all pairs | 10 | 16 | 33 | 301 | 1791 |
+| control mean (max) | 0.0 (0) | 0.35 (2) | 7.1 (11) | 197 (227) | 1386 (1437) |
+| both arcs ≥ 30 d | 2 | 4 | 6 | 53 | 260 |
+| control | 0.0 | 0.0 | 0.75 | 22 | 159 |
+| at least one arc < 30 d | 8 | 12 | 27 | 248 | 1531 |
+| control | 0.0 | 0.35 | 6.3 | 175 | 1226 |
+
+- Below D = 0.01 the real catalogue has 33 pairs; the controls average 7 and never exceed 11. That is an excess of about 26.
+- The excess persists to D = 0.03 (+400), where it is mostly short-arc pairs. Those are partly genuine families and
+  partly survey-geometry selection, which node randomisation does not remove. The census therefore relies on the
+  closest pairs plus individual dynamical tests, not on bulk counts.
+
+**Stage 1b/1c: one body or two?** (`src/census_stage1b_identity.py`, `src/census_stage1c_recheck.py`, `results/census/stage1b_identity.csv`, `stage1c_recheck.csv`).
+- Method: both objects' MPC astrometry merged under one designation and fitted as one object with Find_Orb, from
+  two different starting orbits.
+- Verdicts for the 33 pairs with D < 0.01:
+
+| Pair | D_SH | arcs (d) | merged fit | verdict |
+|---|---|---|---|---|
+| 2026 SW11 = 2026 SA12 | 0.0001 | 1 / 1 | 48/48 used, 0.98″ / 0.86″ | **probably one object** (not identified at the MPC on 2026-12-24) |
+| 2026 VO = 2026 VR1 | 0.0005 | 3 / 3 | 40/40 used, 0.59″ / 0.49″ | **probably one object** (not identified at the MPC) |
+| 2017 RB15 = 2026 RG39? | 0.0005 | 10 / 9 | 58/62 used, 0.67″ / 0.74″ (alone: 0.39″ / 0.44″) | **possible identification** across 9 years |
+| 2007 VE138 = 2026 VV15? | 0.0006 | 2 / 4 | 114/115 used, 1.17″ / 1.39″ (alone: 0.44″ / 0.74″) | **marginal**; 19-year gap; may need a non-gravitational term |
+| all other 29 | | | one object's data rejected or > 1″ | two bodies |
+
+- The possible identifications are unrelated to pairs. They are listed here because a pair search must remove them,
+  and because they would be useful identifications for the MPC.
+  - Not yet submitted: reporting to the MPC is an outward action, held for the author's approval.
+  - Not on Skydex.
+
+**Two bodies: cross-check against the literature.**
+
+| Pair | D_SH | Δλ (°) | status |
+|---|---|---|---|
+| 2018 NC15 – 2026 LD1 | 0.0001 | 0.09 | **Two bodies.** 2026 LD1 lies ~1.2° (≈ 4300″) off 2018 NC15's multi-opposition orbit. Already claimed as a pair in 2026, per a Hacker News thread citing an online write-up; we did not read that write-up, and no journal paper was found. Not ours. |
+| 2022 MY3 – 2022 OP8 | 0.0002 | 0.47 | Published: Liu et al. 2026 (ApJ 1007, 50), close approach ~100 yr ago |
+| 2012 QG8 – 2024 GE1 | 0.0003 | 0.18 | Published young pair (our positive control) |
+| 2019 PR2 – 2019 QR6 | 0.0003 | 0.05 | Published (Fatka et al. 2022; recalled, not re-checked) |
+| 2017 SN16 – 2018 RY7 | 0.0022 | 2.5 | Published (Moskovitz et al. 2019, arXiv:1905.12058) |
+| 2015 EE7 – 2015 FP124 | 0.0027 | 8.4 | Published (Moskovitz et al. 2019, arXiv:1905.12058) |
+| 2005 TF – 2024 WS19 | 0.0042 | 30 | Published (Shober 2026) |
+| 2011 GC – 2021 GC6 | 0.0073 | 12 | Our candidate (C3, C5, C7; on Skydex) |
+| 2003 XE – 2023 YD2 | 0.0014 | 10.0 | Not found in a web or Skydex search: census candidate |
+| 1999 AR7 – 2026 XE9 | 0.0016 | 80 | Not found: census candidate |
+| 2013 QD11 – 2022 QD3 | 0.0072 | 24 | Not found: census candidate |
+| 2003 EW59 – 2023 RP, 2024 AA6 – 2024 BE4, 2024 SO3 – 2026 FO1 | 0.0026–0.0089 | 0.1–153 | One member has no SBDB covariance (condition code 8–9), so these cannot be tested yet |
+
+- The blind recovery of all six published pairs below D = 0.005 is the census's positive control. So is the
+  recovery of the recent 2018 NC15 – 2026 LD1 report.
+
+**Stage 2: clone close-approach test of the census candidates** (`src/census_stage2_clones.py`, the C5b method).
+
+| Pair | role | arcs (d) | < 1e5 km | encounter epoch 5/50/95% (yr ago) |
+|---|---|---|---|---|
+| 2003 XE – 2023 YD2 | census candidate | 17 786 / 14 | 37% | 319 / 6193 / 17 811 |
+| 1999 AR7 – 2026 XE9 | census candidate | 9759 / 12 | 41% | 1030 / 7112 / 18 386 |
+| 2013 QD11 – 2022 QD3 | census candidate | 17 / 3358 | 5% | – |
+| 2012 QG8 – 2024 GE1 | positive control | 4347 / 59 | 63% | 101 / 304 / 2627 |
+| 2010 RB130 – 2014 SS1 | chance | 32 / 1018 | 4.5% | – |
+| 2007 RS12 – 2019 LG5 | chance | 36 / 1070 | 6.5% | – |
+
+- 2013 QD11 – 2022 QD3 is indistinguishable from chance.
+- **Caveat: 2003 XE – 2023 YD2 and 1999 AR7 – 2026 XE9 each pair a long-arc body with a 12–14-day companion.** The
+  companion's clone cloud spreads widely along the orbit, which may raise the encounter fraction by chance alone. Their
+  encounter epochs are also broad and old (median 6–7 kyr), unlike the positive control's (0.3 kyr).
+- Stage 2b therefore repeats the test on six random chance pairs with the same arc mix (8–22 d against > 2000 d).
+
+**Stage 2b: short-arc chance controls** (`src/census_stage2b_shortarc_controls.py`, `results/census/stage2b_pair_convergence_yarko.json`).
+
+| chance pair (D_SH 0.016–0.023) | arcs (d) | < 1e5 km |
+|---|---|---|
+| 2012 NP – 2019 PC2 | 7533 / 15 | 6% |
+| 2013 XA22 – 2023 WE2 | 2369 / 11 | 2% |
+| 1999 UR – 2020 TR5 | 4869 / 20 | 1% |
+| 2012 DQ8 – 2019 DV | 5125 / 20 | **26%** (median epoch 8.7 kyr) |
+| 2002 AV31 – 2025 YU7 | 8804 / 22 | 10% |
+| 2021 PR16 – 2023 TP16 | 2601 / 8 | 5% |
+
+- **The short-arc caveat is real.** With a short-arc member, chance pairs reach 1–26% (median 5.5%). The worst,
+  2012 DQ8 – 2019 DV, shows the same broad, old encounter profile as the two census candidates.
+- The two candidates (37% and 41%) beat all six short-arc controls, but not by a margin that six controls can make
+  significant.
+- What does favour them is their orbital similarity alone: D_SH = 0.0014 and 0.0016, with σ_D ≤ 0.0006. No
+  node-randomised catalogue produced any pair below D = 0.002; the average was 0.0.
+- **Census verdict so far:**
+  - **2003 XE – 2023 YD2** and **1999 AR7 – 2026 XE9** are new, weak pair candidates. They are probably old (several
+    kyr; Δλ = 10° and 80°).
+  - 2023 YD2 and 2026 XE9 each have only a 12–14-day arc. Recovery or precovery astrometry of those two is the next test.
+  - 2013 QD11 – 2022 QD3 is chance.
+  - Within this census, no pair besides 2011 GC – 2021 GC6 behaves like the young positive control.
+
+**Still to do (stages 3+).**
+- Extend to D < 0.02 with a σ_D cut.
+- Add the MPC's orbits for objects that lack an SBDB covariance.
+- Run the clone test on every pair with D < 0.01 and σ_D < D/3.
+- Add main-belt-crossing Mars-crosser pairs.

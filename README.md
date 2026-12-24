@@ -17,7 +17,7 @@ Null results are reported as results.
 Author: **Craig Walton** (ORCID [0000-0003-2659-644X](https://orcid.org/0000-0003-2659-644X)). The analysis code was
 written with Claude (Anthropic).
 
-**Status as of 2026-12-19 (one overnight run).**
+**Status as of 2026-12-24.** The first run was overnight on 2026-12-19; follow-ups C6, C7 and A2 and the NEA-pair census were added on 2026-12-24.
 - Seven experiment groups, all with controls.
 - **Overall result: null.** No population-level excess beyond natural explanations in any test. No individual object
   needs a non-natural explanation.
@@ -47,6 +47,9 @@ All are natural-science targets; none is a technosignature candidate.
    - Comet-like orbit, T_J = 2.69.
    - Natural explanations: weak outgassing, or bad early (2007 precovery) astrometry.
    - Test: deep imaging near perihelion; re-reduce the early astrometry.
+   - **Refit (C6, 2026-12-24):** the A2 detection rests entirely on the single 2007 precovery night. Without it,
+     A2 = (−4.0 ± 4.5) × 10⁻¹² (0.9σ), with no tension. Gravity-only and non-gravitational predictions differ by 4–11″
+     in Aug–Oct 2030 (V 20.5–22.2): that apparition decides it.
 2. **2010 LU108: dark-comet candidate (C1).** Already on Skydex (`2010-lu108-dark-comet-candidate`, V. Mathur, 2026-12-10, with three refits); our flag is independent.
    - A2 = +5.6 × 10⁻¹³ (9.7σ), 18× the envelope.
    - NEOWISE albedo 0.026; the orbit class of the published "outer dark comets".
@@ -55,6 +58,8 @@ All are natural-science targets; none is a technosignature candidate.
    - Not in Patel et al. (2014).
    - Natural explanations: debris disc, Galactic cirrus.
    - Test: SIMBAD/literature, plus Spitzer/Herschel archives.
+   - **Field check (A2, 2026-12-24):** 7 starless W4 knots within 60″, against a control median of 0 (1 of 30 controls
+     has as many). Background emission is the likely source; the star is demoted.
 4. **Eight high-latitude W3-excess stars (A),** 20–36% excess, no radio counterparts: Gaia DR3 1757504263952843776,
    5221726409897058176, 4890500627972812928, 5249643662975896320, 3338435820999690880, 6697978996781266304,
    6447718467987494784, and 4658434366622448384 (in front of the LMC).
@@ -64,6 +69,9 @@ All are natural-science targets; none is a technosignature candidate.
    - Backward integration: 37% of clone pairs come within 1e5 km, about 1 kyr ago. That matches the positive control
      (55%) and not chance pairs (2–4%).
    - Both orbits are single-opposition; recovery astrometry is the next test.
+   - **C7 (2026-12-24):** no unlinked detection in the MPC Isolated Tracklet File. Neither object is brighter than
+     V ≈ 23.8 before 2035, so recovery needs a targeted deep search (best: 2011 GC, Aug 2028). The Yarkovsky-clone
+     re-run is in `docs/EXPERIMENTS.md` (C7).
    - On Skydex: https://skydex.org/neo-pair-candidate-2011gc-2021gc6 (PR macrogrants/skydex#2344, 2026-12-19).
    - Two other pairs from the search:
      - 2005 TF – 2024 WS19 turned out to be already published (Shober 2026);
@@ -78,6 +86,15 @@ All are natural-science targets; none is a technosignature candidate.
    - Test: spectroscopic [Fe/H].
 8. **Short single dips in TESS (D)** (`results/exp_d_aperiodic_stars.csv`).
    - Natural explanations: single eclipses or transits, systematics.
+
+9. **All-NEA pair census (started 2026-12-24; `docs/EXPERIMENTS.md`, "Census").**
+   - All 43 495 NEAs, short arcs included. About 26 more pairs than chance below D_SH = 0.01.
+   - All six published pairs below D = 0.005 are recovered blind.
+   - Two new, weak, probably old pair candidates: 2003 XE – 2023 YD2 and 1999 AR7 – 2026 XE9. Their orbits match
+     (D ≈ 0.0015, below anything in the controls), but the clone test is ambiguous for their 12–14-day companions.
+   - 2011 GC – 2021 GC6 remains the only young-looking pair beyond the published ones.
+   - Two pairs of designations look like one object each (2026 SW11 = 2026 SA12; 2026 VO = 2026 VR1), and two more
+     might be. Not yet reported to the MPC.
 
 ## Using this if you are searching too
 
@@ -113,10 +130,18 @@ python3 -m venv .venv && .venv/bin/pip install numpy scipy pandas astropy astroq
 .venv/bin/python src/exp_f_underluminous.py && .venv/bin/python src/exp_f_followup.py
 .venv/bin/python src/exp_e_etz.py
 .venv/bin/python src/exp_d_dips.py 600 && .venv/bin/python src/exp_d_analyze.py
+.venv/bin/python src/exp_c5_pair_convergence.py 20000 50 && .venv/bin/python src/exp_c5b_pair_convergence_yarko.py 20000 200
+.venv/bin/python src/exp_a2_hd154810.py
+# C6/C7 and census stages 1b/1c use Find_Orb (github.com/Bill-Gray/find_orb, built into tools/, with a DE440 subset);
+# MPC astrometry comes from the MPC get-obs API, and the ITF from the MPC (parsed to parquet, needs pyarrow).
+.venv/bin/python src/exp_c6_ta56_refit.py
+python src/exp_c7_itf_precovery.py <itf.parquet>
+.venv/bin/python src/census_stage1.py && .venv/bin/python src/census_stage1b_identity.py && .venv/bin/python src/census_stage1c_recheck.py
+.venv/bin/python src/census_stage2_clones.py 20000 200 && .venv/bin/python src/census_stage2b_shortarc_controls.py 20000 200
 ```
 
 Data products are from the NASA Exoplanet Archive, JPL SBDB, ESA Gaia DR3, AllWISE (IRSA), GALEX, NVSS/FIRST, VSX
-(via VizieR) and TESS-SPOC (MAST). Please cite the original catalogues if you use the derived tables.
+(via VizieR), TESS-SPOC (MAST) and the Minor Planet Center (observations and Isolated Tracklet File). Orbit fits use Find_Orb by Bill Gray. Please cite the original catalogues if you use the derived tables.
 
 ## Caveats
 

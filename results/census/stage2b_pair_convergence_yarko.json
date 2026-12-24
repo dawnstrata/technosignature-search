@@ -1,0 +1,206 @@
+{
+ "T0": 2461000.5,
+ "years": 20000,
+ "n_clones": 200,
+ "dt_d": 1.0,
+ "pairs": [
+  {
+   "pair": "2012 NP - 2019 PC2",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 3.897485737818471,
+   "nominal_now_dvarpi": 1.3716038417057348,
+   "nominal_min_dist_deg": 2.8143105662262218,
+   "nominal_min_dist_at_yr": -15917.820670773443,
+   "nominal_min_sep_km": 423309.16680654476,
+   "nominal_min_sep_at_yr": -11881.169062286106,
+   "nominal_vrel_at_min_ms": 560.8932759289559,
+   "frac_encounter_lt_1e5km": 0.05970149253731343,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 363312.329730047,
+   "encounter_epochs_yr_5_50_95": [
+    -19774.493908282,
+    -11227.442847364819,
+    -2387.1486652977424
+   ],
+   "min_earth_dist_au": [
+    0.0033594198366907447,
+    0.09160101558313508
+   ],
+   "arcs_d": [
+    "7533",
+    "15"
+   ]
+  },
+  {
+   "pair": "2013 XA22 - 2023 WE2",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 28.575263916361166,
+   "nominal_now_dvarpi": 2.6673295397147854,
+   "nominal_min_dist_deg": 25.09259149919963,
+   "nominal_min_dist_at_yr": -994.8637919233402,
+   "nominal_min_sep_km": 404185.14431916387,
+   "nominal_min_sep_at_yr": -19963.34291581109,
+   "nominal_vrel_at_min_ms": 4518.194101999909,
+   "frac_encounter_lt_1e5km": 0.01990049751243781,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 449495.6335271464,
+   "encounter_epochs_yr_5_50_95": [
+    -12015.946748802191,
+    -5844.934976043805,
+    -1466.800684462698
+   ],
+   "min_earth_dist_au": [
+    0.0004894399188712789,
+    0.0005708314385429091
+   ],
+   "arcs_d": [
+    "2369",
+    "11"
+   ]
+  },
+  {
+   "pair": "1999 UR - 2020 TR5",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 16.322558820235457,
+   "nominal_now_dvarpi": 0.054870999026832123,
+   "nominal_min_dist_deg": 13.430962023701149,
+   "nominal_min_dist_at_yr": -2214.696783025325,
+   "nominal_min_sep_km": 673324.6726548271,
+   "nominal_min_sep_at_yr": -673.1362080766598,
+   "nominal_vrel_at_min_ms": 566.3380241827844,
+   "frac_encounter_lt_1e5km": 0.009950248756218905,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 546539.5696344171,
+   "encounter_epochs_yr_5_50_95": [
+    -5376.560985626284,
+    -5164.131416837782,
+    -4951.701848049281
+   ],
+   "min_earth_dist_au": [
+    0.0005665343844839546,
+    0.0008738821620481737
+   ],
+   "arcs_d": [
+    "4869",
+    "20"
+   ]
+  },
+  {
+   "pair": "2012 DQ8 - 2019 DV",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 1.0120700547449246,
+   "nominal_now_dvarpi": 4.866627232139592,
+   "nominal_min_dist_deg": 3.456927620354877,
+   "nominal_min_dist_at_yr": -2239.6933607118413,
+   "nominal_min_sep_km": 162363.7528431032,
+   "nominal_min_sep_at_yr": -19516.908966461328,
+   "nominal_vrel_at_min_ms": 1249.4824980031901,
+   "frac_encounter_lt_1e5km": 0.263681592039801,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 141250.8427856614,
+   "encounter_epochs_yr_5_50_95": [
+    -19564.117727583845,
+    -8709.223819301847,
+    -2720.2704996577686
+   ],
+   "min_earth_dist_au": [
+    0.0003082502749178688,
+    0.0006411572070532299
+   ],
+   "arcs_d": [
+    "5125",
+    "20"
+   ]
+  },
+  {
+   "pair": "2002 AV31 - 2025 YU7",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 1.0338864152689666,
+   "nominal_now_dvarpi": 0.4868765322598847,
+   "nominal_min_dist_deg": 1.1427903908167607,
+   "nominal_min_dist_at_yr": 0.0,
+   "nominal_min_sep_km": 172456.77499198992,
+   "nominal_min_sep_at_yr": -6095.57015742642,
+   "nominal_vrel_at_min_ms": 1257.7626893747024,
+   "frac_encounter_lt_1e5km": 0.1044776119402985,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 295444.45097494,
+   "encounter_epochs_yr_5_50_95": [
+    -7459.318275154004,
+    -5471.55099247091,
+    -2708.5776865160847
+   ],
+   "min_earth_dist_au": [
+    0.10386453712852492,
+    0.0009871301160869759
+   ],
+   "arcs_d": [
+    "8804",
+    "22"
+   ]
+  },
+  {
+   "pair": "2021 PR16 - 2023 TP16",
+   "role": "short-arc chance",
+   "n_clone_pairs": 201,
+   "frac_converge": 0.0,
+   "nominal_converges": false,
+   "nominal_first_convergence_yr": null,
+   "median_first_convergence_yr": null,
+   "convergence_range_yr": null,
+   "nominal_now_dOmega": 0.006333809220194553,
+   "nominal_now_dvarpi": 2.4312103881806593,
+   "nominal_min_dist_deg": 2.2394656544977023,
+   "nominal_min_dist_at_yr": -19342.351813826146,
+   "nominal_min_sep_km": 208158.71896670168,
+   "nominal_min_sep_at_yr": -2665.949349760438,
+   "nominal_vrel_at_min_ms": 1697.6523654044984,
+   "frac_encounter_lt_1e5km": 0.04975124378109453,
+   "frac_encounter_lt_1e4km_v_lt_1ms": 0.0,
+   "median_min_sep_km": 413457.01086788106,
+   "encounter_epochs_yr_5_50_95": [
+    -8555.773853524983,
+    -5151.776865160849,
+    -733.239698836414
+   ],
+   "min_earth_dist_au": [
+    0.0010405195098471642,
+    0.00017816194114157882
+   ],
+   "arcs_d": [
+    "2601",
+    "8"
+   ]
+  }
+ ]
+}

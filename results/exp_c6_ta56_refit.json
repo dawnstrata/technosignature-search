@@ -1,0 +1,106 @@
+{
+ "object": "2016 TA56 (883607)",
+ "jpl": {
+  "A2": -3.19e-12,
+  "A2_sig": 3.6e-13,
+  "note": "JPL SBDB solution used in C1"
+ },
+ "fits": [
+  {
+   "tag": "ta56_all_grav",
+   "range": "all",
+   "nongrav": false,
+   "n_used": 95,
+   "n_obs": 102,
+   "span": "2007 Sept. 14-2026 June 10",
+   "rms": 0.42
+  },
+  {
+   "tag": "ta56_all_ng",
+   "range": "all",
+   "nongrav": true,
+   "n_used": 95,
+   "n_obs": 102,
+   "span": "2007 Sept. 14-2026 June 10",
+   "rms": 0.33,
+   "A1": 6.61e-11,
+   "A1_sig": 5.219999999999999e-11,
+   "A2": -3.6619999999999995e-12,
+   "A2_sig": 5.85e-13,
+   "A2_snr": -6.259829059829059,
+   "dchi2_proxy": 58.884297520661114
+  },
+  {
+   "tag": "ta56_no2007_grav",
+   "range": "2008jan1,2030jan1",
+   "nongrav": false,
+   "n_used": 87,
+   "n_obs": 90,
+   "span": "2016 Oct. 7-2026 June 10",
+   "rms": 0.39
+  },
+  {
+   "tag": "ta56_no2007_ng",
+   "range": "2008jan1,2030jan1",
+   "nongrav": true,
+   "n_used": 86,
+   "n_obs": 90,
+   "span": "2016 Oct. 7-2026 June 10",
+   "rms": 0.37,
+   "A1": -4.2599999999999994e-11,
+   "A1_sig": 6.759999999999999e-11,
+   "A2": -3.99e-12,
+   "A2_sig": 4.54e-12,
+   "A2_snr": -0.8788546255506609,
+   "dchi2_proxy": 9.54857560262967
+  },
+  {
+   "tag": "ta56_no2007_no2026_grav",
+   "range": "2008jan1,2025dec31",
+   "nongrav": false,
+   "n_used": 85,
+   "n_obs": 88,
+   "span": "2016 Oct. 7-2025 Oct. 17",
+   "rms": 0.39
+  },
+  {
+   "tag": "ta56_no2007_no2026_ng",
+   "range": "2008jan1,2025dec31",
+   "nongrav": true,
+   "n_used": 84,
+   "n_obs": 88,
+   "span": "2016 Oct. 7-2025 Oct. 17",
+   "rms": 0.37,
+   "A1": 3.7e-11,
+   "A1_sig": 1.2900000000000002e-10,
+   "A2": 1.61e-12,
+   "A2_sig": 8.880000000000001e-12,
+   "A2_snr": 0.1813063063063063,
+   "dchi2_proxy": 9.326515704894094
+  },
+  {
+   "tag": "ta56_only2016_2017_onward_grav",
+   "range": "2016jan1,2030jan1",
+   "nongrav": false,
+   "n_used": 87,
+   "n_obs": 90,
+   "span": "2016 Oct. 7-2026 June 10",
+   "rms": 0.39
+  },
+  {
+   "tag": "ta56_only2016_2017_onward_ng",
+   "range": "2016jan1,2030jan1",
+   "nongrav": true,
+   "n_used": 86,
+   "n_obs": 90,
+   "span": "2016 Oct. 7-2026 June 10",
+   "rms": 0.37,
+   "A1": -4.2599999999999994e-11,
+   "A1_sig": 6.759999999999999e-11,
+   "A2": -3.99e-12,
+   "A2_sig": 4.54e-12,
+   "A2_snr": -0.8788546255506609,
+   "dchi2_proxy": 9.54857560262967
+  }
+ ]
+}
