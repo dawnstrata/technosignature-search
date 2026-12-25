@@ -13,7 +13,7 @@ import json, os, re, shutil, subprocess, tempfile, time
 import pandas as pd, requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FO = os.path.join(ROOT, "tools", "find_orb", "fo")
+FO = os.environ.get("FIND_ORB", os.path.join(ROOT, "tools", "find_orb", "fo"))   # Find_Orb command-line binary
 OD = os.path.join(ROOT, "data", "obs", "census"); os.makedirs(OD, exist_ok=True)
 WD = os.environ.get("FO_WORKDIR", os.path.join(tempfile.gettempdir(), "census_fo"))
 

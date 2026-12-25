@@ -1,0 +1,30 @@
+Orbital elements:  TESTPAI
+   Perihelion 2026 Aug 3.33538 +/- 0.0236 TT =  8:02:57 (JD 2461255.83538)
+Epoch 2026 Nov  7.0 TT = JDT 2461351.5   Earth MOID: 0.0075   Ve: 0.0056
+M 114.46050566 +/- 0.021            (J2000)                      Find_Orb
+n   1.19647692 +/- 6.58e-5          Peri.  224.55239 +/- 0.0018
+a   0.87875234 +/- 3.22e-5          Node    40.58543 +/- 0.00028
+e   0.2672951 +/- 0.000183          Incl.    7.85173 +/- 0.006
+P   0.824/300.878d         H 28.10  G  0.15   U  6.3
+q 0.64386606 +/- 0.000185    Q 1.11363863 +/- 0.00012
+From 40 observations 2026 Nov. 3-7; mean residual 0".39
+# State vector (heliocentric equatorial J2000):
+#   +0.740943951704  +0.639395336003  +0.284645100116 AU
+#   -7.916997392568 +11.363321987315  +7.218605494599 mAU/day
+# MOIDs: Me  0.178157 Ve  0.005636 Ea  0.007533 Ma  0.419199
+# MOIDs: Ju  3.936470 Sa  7.920975 Ur 17.391148 Ne 28.736181
+# 1 oppositions
+# Elements written: 24 Dec 2026 15:36:29 (JD 2461399.150340)
+# Full range of obs: 2026 Nov. 3-7 (40 observations)
+# Find_Orb ver: 2026 Nov 18
+# Perturbers: 00000408 (Sun/Earth/Moon);  JPL DE-440
+# Tisserand relative to Earth: 2.92766
+# Earth encounter velocity 8.0689 km/s
+# Barbee-style encounter velocity: 8.4895 km/s
+# Diameter 9.8 meters (assuming 10% albedo)
+# Score: 0.481101
+#  $Name=TESTPAI  $Ty=2026  $Tm=08  $Td=03.335383  $MA=114.46051
+#  $ecc=0.2672952  $Eqnx=2000.
+#  $a=0.8787523  $Peri=224.55239  $Node=40.58544  $Incl=7.85174
+#  $EpJD=2461351.500  $q=0.643866  $T=2461255.835384  $H=28.1
+# Sigmas avail: 1
