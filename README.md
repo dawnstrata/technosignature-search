@@ -93,8 +93,9 @@ All are natural-science targets; none is a technosignature candidate.
    - Two new, weak, probably old pair candidates: 2003 XE – 2023 YD2 and 1999 AR7 – 2026 XE9. Their orbits match
      (D ≈ 0.0015, below anything in the controls), but the clone test is ambiguous for their 12–14-day companions.
    - 2011 GC – 2021 GC6 remains the only young-looking pair beyond the published ones.
-   - Two pairs of designations look like one object each (2026 SW11 = 2026 SA12; 2026 VO = 2026 VR1), and two more
-     might be. Not yet reported to the MPC.
+   - Two pairs of designations look like one object each (2026 SW11 = 2026 SA12; 2026 VO = 2026 VR1); 2017 RB15 =
+     2026 RG39 is probable and 2007 VE138 = 2026 VV15 weak. On Skydex: https://skydex.org/nea-designation-identifications-2026
+     (PR macrogrants/skydex#3709, 2026-12-25). Not yet reported to the MPC.
 
 ## Using this if you are searching too
 
